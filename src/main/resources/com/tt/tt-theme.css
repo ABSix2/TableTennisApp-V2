@@ -1,132 +1,221 @@
 .root.tt-root {
-    -fx-font-family: "Segoe UI", "Arial", sans-serif;
+    -fx-font-family: "Rajdhani", "Exo 2", Arial;
+    -fx-font-size: 14px;
     -fx-background-color:
-        radial-gradient(center 20% 12%, radius 40%, rgba(110, 255, 198, 0.18), transparent 70%),
-        radial-gradient(center 80% 0%, radius 45%, rgba(58, 220, 174, 0.14), transparent 60%),
-        linear-gradient(to bottom right, #081412 0%, #0e261f 42%, #07100e 100%);
+        radial-gradient(center 50% 12%, radius 55%, rgba(0, 229, 255, 0.08), transparent 72%),
+        linear-gradient(to bottom, #0a0e1a 0%, #090d17 100%);
+}
+
+.tt-root.login-screen {
+    -fx-background-color:
+        linear-gradient(to right, rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+        radial-gradient(center 50% 10%, radius 65%, rgba(0, 229, 255, 0.08), transparent 72%),
+        linear-gradient(to bottom, #0a0e1a 0%, #090d17 100%);
+    -fx-background-size: 42 42, 42 42, auto, auto;
 }
 
 .tt-root .label {
-    -fx-text-fill: #eaf7f1;
-    -fx-font-smoothing-type: lcd;
-}
-
-.tt-root .screen-card {
-    -fx-background-color: rgba(8, 18, 16, 0.72);
-    -fx-background-radius: 24;
-    -fx-border-color: rgba(110, 255, 198, 0.20);
-    -fx-border-radius: 24;
-    -fx-border-width: 1;
-    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.42), 26, 0.20, 0, 10);
-    -fx-padding: 26;
+    -fx-text-fill: #ffffff;
 }
 
 .tt-root .title-label {
-    -fx-font-size: 30px;
+    -fx-font-size: 32px;
     -fx-font-weight: 800;
-    -fx-text-fill: #f2fffa;
+    -fx-text-fill: #00e5ff;
+    -fx-letter-spacing: 3px;
 }
 
 .tt-root .subtitle-label {
-    -fx-font-size: 13px;
-    -fx-text-fill: rgba(229, 251, 242, 0.74);
+    -fx-font-size: 18px;
+    -fx-text-fill: #8b9cb5;
 }
 
-.tt-root .section-title {
-    -fx-font-size: 16px;
-    -fx-font-weight: 700;
-    -fx-text-fill: #dcfff1;
-}
-
-.tt-root .data-chip {
-    -fx-background-color: rgba(73, 197, 146, 0.16);
-    -fx-background-radius: 999;
-    -fx-border-color: rgba(120, 255, 204, 0.28);
-    -fx-border-radius: 999;
-    -fx-padding: 6 12 6 12;
-    -fx-text-fill: #dffef0;
-    -fx-font-weight: 700;
+.tt-root .screen-card {
+    -fx-background-color: #111827;
+    -fx-background-radius: 12;
+    -fx-border-color: #1e2a3a;
+    -fx-border-radius: 12;
+    -fx-border-width: 1;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.42), 30, 0.2, 0, 8);
+    -fx-padding: 24;
 }
 
 .tt-root .section-card {
-    -fx-background-color: rgba(5, 16, 14, 0.66);
-    -fx-background-radius: 18;
-    -fx-border-color: rgba(110, 255, 198, 0.12);
-    -fx-border-radius: 18;
-    -fx-padding: 16;
+    -fx-background-color: #111827;
+    -fx-background-radius: 12;
+    -fx-border-color: #1e2a3a;
+    -fx-border-radius: 12;
+    -fx-border-width: 1;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.35), 20, 0.12, 0, 5);
+    -fx-padding: 14;
+}
+
+.tt-root .section-card:hover {
+    -fx-border-color: #00e5ff #1e2a3a #1e2a3a #1e2a3a;
+    -fx-border-width: 2 1 1 1;
+}
+
+.tt-root .section-title {
+    -fx-font-size: 18px;
+    -fx-font-weight: 700;
+    -fx-text-fill: #ffffff;
+    -fx-padding: 0 0 0 10;
+    -fx-border-color: transparent transparent transparent #00e5ff;
+    -fx-border-width: 0 0 0 3;
+}
+
+.tt-root .data-chip {
+    -fx-background-color: #0d1520;
+    -fx-background-radius: 999;
+    -fx-border-color: #1e2a3a;
+    -fx-border-radius: 999;
+    -fx-padding: 6 12 6 12;
+    -fx-font-family: "Consolas", "Courier New", monospace;
+    -fx-font-size: 13px;
+    -fx-font-weight: 700;
+    -fx-text-fill: #8b9cb5;
+}
+
+.tt-root #creditLabel,
+.tt-root #penaltyLabel,
+.tt-root #myCreditsLabel {
+    -fx-text-fill: #00e5ff;
 }
 
 .tt-root .button {
-    -fx-background-color: linear-gradient(to bottom, #27e28d 0%, #0f8f57 100%);
-    -fx-text-fill: white;
-    -fx-font-weight: 700;
-    -fx-background-radius: 999;
-    -fx-border-radius: 999;
-    -fx-border-color: rgba(255, 255, 255, 0.16);
+    -fx-background-color: #00e5ff;
+    -fx-text-fill: #0a0e1a;
+    -fx-font-weight: 800;
+    -fx-font-size: 14px;
+    -fx-letter-spacing: 1px;
+    -fx-background-radius: 25;
+    -fx-border-radius: 25;
+    -fx-border-color: transparent;
     -fx-border-width: 1;
-    -fx-padding: 10 20 10 20;
+    -fx-padding: 11 18 11 18;
     -fx-cursor: hand;
-    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.40), 18, 0.22, 0, 6);
-}
-
-.tt-root .button.secondary {
-    -fx-background-color: linear-gradient(to bottom, #1f3e35 0%, #163028 100%);
-}
-
-.tt-root .button.secondary:hover {
-    -fx-background-color: linear-gradient(to bottom, #285043 0%, #1b3d33 100%);
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.45), 14, 0.15, 0, 5);
 }
 
 .tt-root .button:hover {
-    -fx-background-color: linear-gradient(to bottom, #42f0a2 0%, #10a064 100%);
-    -fx-effect: dropshadow(gaussian, rgba(39, 226, 141, 0.35), 24, 0.30, 0, 10);
+    -fx-background-color: #24eaff;
+    -fx-border-color: rgba(0, 229, 255, 0.95);
+    -fx-effect: dropshadow(gaussian, rgba(0, 229, 255, 0.45), 20, 0.25, 0, 0);
 }
 
+.tt-root .button:armed,
 .tt-root .button:pressed {
-    -fx-background-color: linear-gradient(to bottom, #0d8b55 0%, #0b6640 100%);
+    -fx-background-color: #00bfd6;
+    -fx-effect: dropshadow(gaussian, rgba(0, 229, 255, 0.2), 8, 0.2, 0, 0);
 }
 
-.tt-root .button:focused,
-.tt-root .text-field:focused,
-.tt-root .password-field:focused,
-.tt-root .combo-box-base:focused {
-    -fx-border-color: rgba(110, 255, 198, 0.95);
-    -fx-effect: dropshadow(gaussian, rgba(110, 255, 198, 0.22), 18, 0.18, 0, 0);
+.tt-root .button:focused {
+    -fx-border-color: #00e5ff;
+    -fx-border-width: 1 1 3 1;
+}
+
+.tt-root .button.secondary {
+    -fx-background-color: #1e2a3a;
+    -fx-text-fill: #ffffff;
+    -fx-border-color: #2a3a4a;
+}
+
+.tt-root .button.secondary:hover {
+    -fx-background-color: #25374a;
+    -fx-border-color: #00e5ff;
+}
+
+.tt-root .button.danger,
+.tt-root #adminPenaltyButton {
+    -fx-background-color: #ff4757;
+    -fx-text-fill: #ffffff;
+}
+
+.tt-root .button.danger:hover,
+.tt-root #adminPenaltyButton:hover {
+    -fx-background-color: #ff5f6d;
+    -fx-border-color: rgba(255, 71, 87, 0.9);
+    -fx-effect: dropshadow(gaussian, rgba(255, 71, 87, 0.36), 18, 0.2, 0, 0);
+}
+
+.tt-root .button:disabled {
+    -fx-background-color: #2a3442;
+    -fx-text-fill: #8b9cb5;
+    -fx-border-color: #2a3442;
+    -fx-effect: null;
+    -fx-opacity: 0.7;
+}
+
+.tt-root .nav-tile {
+    -fx-min-width: 170;
+    -fx-pref-width: 170;
+    -fx-min-height: 125;
+    -fx-pref-height: 125;
+    -fx-background-color: #111827;
+    -fx-text-fill: #ffffff;
+    -fx-wrap-text: true;
+    -fx-alignment: center;
+    -fx-content-display: top;
+    -fx-text-alignment: center;
+    -fx-font-size: 18px;
+    -fx-font-weight: 800;
+    -fx-border-color: #1e2a3a;
+    -fx-border-width: 1;
+    -fx-background-radius: 12;
+    -fx-border-radius: 12;
+    -fx-padding: 12;
+}
+
+.tt-root .nav-tile:hover {
+    -fx-border-color: #00e5ff;
+    -fx-effect: dropshadow(gaussian, rgba(0, 229, 255, 0.35), 20, 0.22, 0, 0);
+}
+
+.tt-root .nav-tile:focused {
+    -fx-border-color: #00e5ff;
+    -fx-border-width: 1 1 3 1;
 }
 
 .tt-root .text-field,
 .tt-root .password-field,
 .tt-root .combo-box-base {
-    -fx-background-color: rgba(8, 24, 20, 0.78);
-    -fx-text-fill: #effff8;
-    -fx-prompt-text-fill: rgba(233, 247, 241, 0.45);
-    -fx-background-radius: 14;
-    -fx-border-radius: 14;
-    -fx-border-color: rgba(110, 255, 198, 0.16);
+    -fx-background-color: #1e2a3a;
+    -fx-text-fill: #ffffff;
+    -fx-prompt-text-fill: #8b9cb5;
+    -fx-background-radius: 8;
+    -fx-border-radius: 8;
+    -fx-border-color: #2a3a4a;
     -fx-border-width: 1;
-    -fx-padding: 10 14 10 14;
+    -fx-padding: 12 16 12 16;
 }
 
-.tt-root .combo-box .list-cell,
+.tt-root .text-field:focused,
+.tt-root .password-field:focused,
+.tt-root .combo-box-base:focused {
+    -fx-border-color: #00e5ff;
+    -fx-effect: dropshadow(gaussian, rgba(0, 229, 255, 0.3), 18, 0.2, 0, 0);
+}
+
 .tt-root .combo-box .arrow,
-.tt-root .combo-box .arrow-button {
+.tt-root .combo-box .arrow-button,
+.tt-root .combo-box .list-cell {
     -fx-background-color: transparent;
-    -fx-text-fill: #effff8;
+    -fx-text-fill: #ffffff;
 }
 
 .tt-root .table-view {
-    -fx-background-color: rgba(9, 20, 18, 0.85);
-    -fx-control-inner-background: rgba(11, 27, 23, 0.95);
-    -fx-background-radius: 18;
-    -fx-border-radius: 18;
-    -fx-border-color: rgba(110, 255, 198, 0.14);
-    -fx-border-width: 1;
+    -fx-background-color: #111827;
+    -fx-control-inner-background: #111827;
+    -fx-background-radius: 12;
+    -fx-border-radius: 12;
+    -fx-border-color: #1e2a3a;
     -fx-padding: 2;
 }
 
 .tt-root .table-view .column-header-background {
-    -fx-background-color: linear-gradient(to right, #12352d 0%, #0e241f 100%);
-    -fx-background-radius: 18 18 0 0;
+    -fx-background-color: #0a0e1a;
+    -fx-background-radius: 12 12 0 0;
 }
 
 .tt-root .table-view .column-header,
@@ -135,72 +224,96 @@
 }
 
 .tt-root .table-view .column-header .label {
-    -fx-text-fill: #dff8ee;
-    -fx-font-weight: 700;
+    -fx-text-fill: #00e5ff;
+    -fx-font-size: 13px;
+    -fx-font-weight: 800;
 }
 
 .tt-root .table-row-cell {
-    -fx-background-color: transparent;
-    -fx-border-color: transparent transparent rgba(255, 255, 255, 0.03) transparent;
+    -fx-background-color: #111827;
+    -fx-border-color: transparent transparent #1e2a3a transparent;
+    -fx-cursor: hand;
+}
+
+.tt-root .table-row-cell:odd {
+    -fx-background-color: #0d1520;
 }
 
 .tt-root .table-row-cell:filled:hover {
-    -fx-background-color: rgba(110, 255, 198, 0.12);
+    -fx-background-color: #1e2a3a;
 }
 
 .tt-root .table-row-cell:filled:selected,
 .tt-root .table-row-cell:filled:selected:hover {
-    -fx-background-color: rgba(39, 226, 141, 0.24);
+    -fx-background-color: #1e2a3a;
+    -fx-border-color: transparent transparent #00e5ff transparent;
+    -fx-border-width: 0 0 2 0;
+}
+
+.tt-root .table-row-cell.rank-1 {
+    -fx-border-color: transparent transparent transparent #ffd700;
+    -fx-border-width: 0 0 0 3;
+}
+
+.tt-root .table-row-cell.rank-2 {
+    -fx-border-color: transparent transparent transparent #c0c0c0;
+    -fx-border-width: 0 0 0 3;
+}
+
+.tt-root .table-row-cell.rank-3 {
+    -fx-border-color: transparent transparent transparent #cd7f32;
+    -fx-border-width: 0 0 0 3;
 }
 
 .tt-root .table-cell {
-    -fx-text-fill: #eaf7f1;
-}
-
-.tt-root .label#statusLabel,
-.tt-root .label#infoLabel,
-.tt-root .label#errorLabel {
-    -fx-font-weight: 700;
-}
-
-.tt-root .label#errorLabel {
-    -fx-text-fill: #ff6f6f;
-}
-
-.tt-root #adminPenaltyButton,
-.tt-root #toggleAvailabilityButton {
-    -fx-background-radius: 999;
-    -fx-padding: 12 24 12 24;
-}
-
-.tt-root #toggleAvailabilityButton {
-    -fx-background-color: linear-gradient(to bottom, #39f0a4 0%, #12a061 100%);
-}
-
-.tt-root #adminPenaltyButton {
-    -fx-background-color: linear-gradient(to bottom, #ffbc42 0%, #d97706 100%);
-}
-
-.tt-root #loginButton,
-.tt-root #signupButton {
-    -fx-background-color: linear-gradient(to bottom, #60a5fa 0%, #2563eb 100%);
+    -fx-text-fill: #ffffff;
+    -fx-alignment: CENTER_LEFT;
 }
 
 .tt-root #statusLabel,
 .tt-root #infoLabel {
-    -fx-background-color: rgba(70, 199, 146, 0.14);
-    -fx-background-radius: 10;
+    -fx-background-color: rgba(0, 200, 150, 0.12);
+    -fx-background-radius: 8;
+    -fx-border-color: rgba(0, 200, 150, 0.4);
+    -fx-border-radius: 8;
     -fx-padding: 8 10 8 10;
+    -fx-text-fill: #ffffff;
+    -fx-font-weight: 700;
+}
+
+.tt-root #errorLabel,
+.tt-root .message-error {
+    -fx-text-fill: #ff4757;
+    -fx-font-weight: 800;
+}
+
+.tt-root .message-success {
+    -fx-text-fill: #00c896;
+    -fx-font-weight: 800;
+}
+
+.tt-root .warning-text {
+    -fx-text-fill: #ffb347;
 }
 
 .tt-root .scroll-bar:vertical,
 .tt-root .scroll-bar:horizontal {
-    -fx-background-color: transparent;
+    -fx-background-color: #0a0e1a;
+    -fx-pref-width: 8;
+    -fx-pref-height: 8;
 }
 
 .tt-root .scroll-bar .thumb {
-    -fx-background-color: rgba(110, 255, 198, 0.28);
+    -fx-background-color: #00e5ff;
     -fx-background-radius: 999;
+}
+
+.tt-root .scroll-bar .increment-button,
+.tt-root .scroll-bar .decrement-button,
+.tt-root .scroll-bar .increment-arrow,
+.tt-root .scroll-bar .decrement-arrow {
+    -fx-background-color: transparent;
+    -fx-padding: 0;
 }
 
 

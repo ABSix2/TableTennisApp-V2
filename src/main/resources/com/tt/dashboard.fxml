@@ -28,12 +28,20 @@
          </children>
       </HBox>
       <Region prefHeight="6.0" />
-      <Button maxWidth="360.0" mnemonicParsing="false" onAction="#handleBooking" prefWidth="360.0" text="Book a Slot" />
-      <Button maxWidth="360.0" mnemonicParsing="false" onAction="#handleLiveBoard" prefWidth="360.0" text="Live Availability Board" />
-      <Button maxWidth="360.0" mnemonicParsing="false" onAction="#handleLeaderboard" prefWidth="360.0" text="Leaderboard" />
-      <Button maxWidth="360.0" mnemonicParsing="false" onAction="#handleMatches" prefWidth="360.0" text="Match Result Entry" />
-      <Button maxWidth="360.0" mnemonicParsing="false" onAction="#handleHistory" prefWidth="360.0" text="My History" />
-      <Button fx:id="adminPenaltyButton" managed="false" maxWidth="360.0" mnemonicParsing="false" onAction="#handleAdminPenaltySweep" prefWidth="360.0" text="Admin: Run Penalty Sweep" visible="false" />
-      <Button mnemonicParsing="false" onAction="#handleLogout" prefWidth="160.0" styleClass="button secondary" text="Logout" />
+      <HBox alignment="CENTER" spacing="12">
+         <children>
+            <Button mnemonicParsing="false" onAction="#handleBooking" styleClass="button nav-tile" text="🏓&#10;BOOK A SLOT" />
+            <Button mnemonicParsing="false" onAction="#handleLeaderboard" styleClass="button nav-tile" text="🏆&#10;LEADERBOARD" />
+         </children>
+      </HBox>
+      <HBox alignment="CENTER" spacing="12">
+         <children>
+            <Button mnemonicParsing="false" onAction="#handleMatches" styleClass="button nav-tile" text="⚔️&#10;MY MATCHES" />
+            <Button mnemonicParsing="false" onAction="#handleLiveBoard" styleClass="button nav-tile" text="🎲&#10;RANDOM MATCH" />
+         </children>
+      </HBox>
+      <Button maxWidth="360.0" mnemonicParsing="false" onAction="#handleHistory" prefWidth="360.0" styleClass="button secondary" text="MY HISTORY" />
+      <Button fx:id="adminPenaltyButton" managed="false" maxWidth="360.0" mnemonicParsing="false" onAction="#handleAdminPenaltySweep" prefWidth="360.0" text="ADMIN: RUN PENALTY SWEEP" visible="false" />
+      <Button mnemonicParsing="false" onAction="#handleLogout" prefWidth="160.0" styleClass="button danger" text="LOGOUT" />
    </children>
 </VBox>

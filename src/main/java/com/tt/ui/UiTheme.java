@@ -1,11 +1,17 @@
 package com.tt.ui;
 
 import javafx.animation.FadeTransition;
+import javafx.animation.PauseTransition;
 import javafx.animation.ScaleTransition;
+import javafx.animation.SequentialTransition;
+import javafx.animation.TranslateTransition;
 import javafx.scene.Node;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.control.Button;
+import javafx.scene.control.Dialog;
+import javafx.scene.control.DialogPane;
+import javafx.scene.control.Label;
 import javafx.util.Duration;
 
 import java.util.Objects;
@@ -13,7 +19,7 @@ import java.util.Objects;
 public final class UiTheme {
 
 	private static final String STYLESHEET = Objects.requireNonNull(
-			UiTheme.class.getResource("/com/tt/tt-theme.css")
+			UiTheme.class.getResource("/com/tt/styles.css")
 	).toExternalForm();
 
 	private UiTheme() {
@@ -46,9 +52,39 @@ public final class UiTheme {
 		decorate(root);
 	}
 
+	public static void apply(Dialog<?> dialog) {
+		if (dialog == null) {
+			return;
+		}
+
+		DialogPane pane = dialog.getDialogPane();
+		if (pane == null) {
+			return;
+		}
+
+		if (!pane.getStylesheets().contains(STYLESHEET)) {
+			pane.getStylesheets().add(STYLESHEET);
+		}
+
+		if (!pane.getStyleClass().contains("tt-root")) {
+			pane.getStyleClass().add("tt-root");
+		}
+
+		Scene scene = pane.getScene();
+		if (scene != null && !scene.getStylesheets().contains(STYLESHEET)) {
+			scene.getStylesheets().add(STYLESHEET);
+		}
+
+		decorate(pane);
+	}
+
 	private static void decorate(Node node) {
 		if (node instanceof Button button) {
 			installButtonHover(button);
+		}
+
+		if (node instanceof Label label) {
+			installMessageFeedback(label);
 		}
 
 		if (node instanceof Parent parent) {
@@ -70,6 +106,61 @@ public final class UiTheme {
 		transition.setToX(targetScale);
 		transition.setToY(targetScale);
 		transition.play();
+	}
+
+	private static void installMessageFeedback(Label label) {
+		label.textProperty().addListener((obs, oldText, newText) -> {
+			if (newText == null || newText.isBlank()) {
+				return;
+			}
+
+			String normalized = newText.toLowerCase();
+			boolean looksError = normalized.contains("invalid")
+					|| normalized.contains("error")
+					|| normalized.contains("denied")
+					|| normalized.contains("please")
+					|| normalized.contains("no ");
+
+			if (looksError) {
+				label.getStyleClass().remove("message-success");
+				if (!label.getStyleClass().contains("message-error")) {
+					label.getStyleClass().add("message-error");
+				}
+				shake(label);
+			} else {
+				label.getStyleClass().remove("message-error");
+				if (!label.getStyleClass().contains("message-success")) {
+					label.getStyleClass().add("message-success");
+				}
+				successPulse(label);
+			}
+		});
+	}
+
+	private static void shake(Node node) {
+		TranslateTransition shake = new TranslateTransition(Duration.millis(60), node);
+		shake.setFromX(-5);
+		shake.setToX(5);
+		shake.setCycleCount(6);
+		shake.setAutoReverse(true);
+		shake.setOnFinished(event -> node.setTranslateX(0));
+		shake.play();
+	}
+
+	private static void successPulse(Node node) {
+		node.setOpacity(0.3);
+		FadeTransition fadeIn = new FadeTransition(Duration.millis(170), node);
+		fadeIn.setFromValue(0.3);
+		fadeIn.setToValue(1.0);
+
+		PauseTransition pause = new PauseTransition(Duration.seconds(2));
+
+		FadeTransition fadeOut = new FadeTransition(Duration.millis(240), node);
+		fadeOut.setFromValue(1.0);
+		fadeOut.setToValue(0.75);
+
+		SequentialTransition sequence = new SequentialTransition(fadeIn, pause, fadeOut);
+		sequence.play();
 	}
 }
 

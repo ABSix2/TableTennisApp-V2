@@ -1,0 +1,96 @@
+@import "tt-theme.css";
+
+.tt-root .modal-overlay {
+    -fx-background-color: rgba(4, 8, 18, 0.62);
+}
+
+.tt-root .booking-modal {
+    -fx-background-color: #111827;
+    -fx-background-radius: 12;
+    -fx-border-color: rgba(0, 229, 255, 0.72);
+    -fx-border-radius: 12;
+    -fx-border-width: 1.2;
+    -fx-effect: dropshadow(gaussian, rgba(0, 229, 255, 0.18), 28, 0.2, 0, 0);
+}
+
+.tt-root .booking-modal-header {
+    -fx-padding: 0 0 6 0;
+    -fx-border-color: transparent transparent #1e2a3a transparent;
+    -fx-border-width: 0 0 1 0;
+}
+
+.tt-root .booking-modal-title {
+    -fx-text-fill: #00e5ff;
+    -fx-font-size: 24px;
+    -fx-font-weight: 800;
+}
+
+.tt-root .booking-modal-slot {
+    -fx-text-fill: #ffffff;
+    -fx-font-size: 15px;
+    -fx-font-weight: 700;
+}
+
+.tt-root .booking-modal-toggle {
+    -fx-background-color: #0f1824;
+    -fx-background-radius: 999;
+    -fx-border-color: #1e2a3a;
+    -fx-border-radius: 999;
+    -fx-border-width: 1;
+    -fx-text-fill: #8b9cb5;
+    -fx-font-weight: 700;
+    -fx-padding: 10 14 10 14;
+}
+
+.tt-root .booking-modal-toggle:hover {
+    -fx-border-color: #00e5ff;
+    -fx-text-fill: #ffffff;
+}
+
+.tt-root .booking-modal-toggle:selected {
+    -fx-background-color: #00e5ff;
+    -fx-text-fill: #0a0e1a;
+    -fx-border-color: #00e5ff;
+}
+
+.tt-root .booking-modal-confirm {
+    -fx-background-color: #00e5ff;
+    -fx-text-fill: #0a0e1a;
+    -fx-background-radius: 999;
+    -fx-border-radius: 999;
+    -fx-font-weight: 800;
+    -fx-padding: 10 22 10 22;
+}
+
+.tt-root .booking-modal-cancel {
+    -fx-background-color: transparent;
+    -fx-text-fill: #8b9cb5;
+    -fx-border-color: #39495f;
+    -fx-border-radius: 999;
+    -fx-background-radius: 999;
+    -fx-font-weight: 800;
+    -fx-padding: 10 22 10 22;
+}
+
+.tt-root .booking-modal-cancel:hover {
+    -fx-text-fill: #ff4757;
+    -fx-border-color: #ff4757;
+    -fx-background-color: rgba(255, 71, 87, 0.08);
+}
+
+.tt-root .booking-modal-close {
+    -fx-background-color: transparent;
+    -fx-text-fill: #8b9cb5;
+    -fx-font-size: 14px;
+    -fx-font-weight: 800;
+    -fx-padding: 4 9 4 9;
+    -fx-border-color: transparent;
+    -fx-background-radius: 999;
+    -fx-border-radius: 999;
+}
+
+.tt-root .booking-modal-close:hover {
+    -fx-text-fill: #ff4757;
+    -fx-background-color: rgba(255, 71, 87, 0.12);
+}
+

@@ -7,13 +7,16 @@ import com.tt.models.Slot;
 import com.tt.ui.UiTheme;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
+import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
-import javafx.scene.control.ChoiceDialog;
 import javafx.scene.control.Label;
+import javafx.scene.layout.Pane;
 import javafx.scene.layout.VBox;
+import javafx.stage.Modality;
 import javafx.stage.Stage;
+import javafx.stage.StageStyle;
 
 import java.time.DayOfWeek;
 import java.time.LocalDate;
@@ -29,6 +32,7 @@ public class BookingController {
     @FXML private Label statusLabel;
     @FXML private VBox table1Container;
     @FXML private VBox table2Container;
+    @FXML private Pane modalOverlay;
 
     @FXML
     private void initialize() {
@@ -89,88 +93,148 @@ public class BookingController {
     private void handleSlotClick(Slot slot){
         Player player = Session.getPlayer();
         if (isPastSlot(slot)) {
-            Alert alert = new Alert(Alert.AlertType.WARNING);
-            alert.setTitle("Booking Error");
-            alert.setHeaderText("Slot Already Passed");
-            alert.setContentText("You cannot book a slot that has already ended.");
-            alert.show();
+            showThemedAlert(
+                    Alert.AlertType.WARNING,
+                    "Booking Error",
+                    "Slot Already Passed",
+                    "You cannot book a slot that has already ended."
+            );
             return;
         }
 
         if (player.getWeeklyCredits() <= 0) {
-            Alert alert = new Alert(Alert.AlertType.ERROR);
-            alert.setTitle("Booking Error");
-            alert.setHeaderText("No Credits Remaining");
-            alert.setContentText("You have no credits left for this week. Please wait until next week to book again.");
-            alert.show();
+            showThemedAlert(
+                    Alert.AlertType.ERROR,
+                    "Booking Error",
+                    "No Credits Remaining",
+                    "You have no credits left for this week. Please wait until next week to book again."
+            );
         }
         else if(DatabaseManager.hasPlayerAlreadyBooked(slot.getId(), player.getCmsId()))
         {
-            Alert alert = new Alert(Alert.AlertType.WARNING);
-            alert.setTitle("Already Booked");
-            alert.setHeaderText("You have already booked this slot");
-            alert.setContentText("A player can only book a slot once.");
-            alert.show();
+            showThemedAlert(
+                    Alert.AlertType.WARNING,
+                    "Already Booked",
+                    "You have already booked this slot",
+                    "A player can only book a slot once."
+            );
         }
         else
         {
-            ChoiceDialog <String> dialog = new ChoiceDialog<>("Singles", "Doubles"); // This creates a popup with dropdown
-            dialog.setTitle("Book Slot");
-            dialog.setHeaderText("Table " + slot.getTableNumber() + " (" + slot.getTime() + ")");
-            dialog.setContentText("Select Match type:");
+            String matchType = showBookingTypeDialog(slot);
+            if (matchType == null) {
+                return;
+            }
 
-            dialog.showAndWait().ifPresent(matchType -> {   // wait waits for user to press option, if present checks if user pressed ok and mathType holds the answer
+            String existingType = DatabaseManager.getSlotMatchType(slot.getId());
+            if(existingType != null && !existingType.equalsIgnoreCase(matchType))
+            {
+                showThemedAlert(
+                        Alert.AlertType.WARNING,
+                        "Type Mismatch",
+                        "Slot already started as " + existingType,
+                        "You cannot change this slot to " + matchType + "."
+                );
+                return;
+            }
 
+            if(!DatabaseManager.hasCapacityForMatchType(slot.getId(), matchType))
+            {
+                int current = DatabaseManager.getBookingCount(slot.getId(), matchType);
+                int capacity = matchType.equalsIgnoreCase("Singles") ? 2 : 4;
 
-                String existingType = DatabaseManager.getSlotMatchType(slot.getId());
-               if(existingType != null && !existingType.equalsIgnoreCase(matchType))
-               {
-                   Alert alert = new Alert(Alert.AlertType.WARNING);
-                   alert.setTitle("Type Mismatch");
-                   alert.setHeaderText("Slot already started as " + existingType);
-                   alert.setContentText("You cannot change this slot to " + matchType + ".");
-                   alert.show();
-                   return;
-               }
+                showThemedAlert(
+                        Alert.AlertType.WARNING,
+                        "Capacity Full",
+                        "This slot is full for " + matchType,
+                        "Booked: " + current + "/" + capacity + " players."
+                );
+                return;
+            }
 
-               if(!DatabaseManager.hasCapacityForMatchType(slot.getId(), matchType))
-               {
-                   int current = DatabaseManager.getBookingCount(slot.getId(), matchType);
-                   int capacity = matchType.equalsIgnoreCase("Singles") ? 2 : 4;
+            DatabaseManager.BookingResult result = DatabaseManager.bookSlotWithCredit(player.getCmsId(), slot.getId(), matchType);
+            if (!result.success) {
+                showThemedAlert(
+                        Alert.AlertType.ERROR,
+                        "Booking Failed",
+                        "Could not book slot",
+                        result.message
+                );
+                return;
+            }
 
-                   Alert alert = new Alert(Alert.AlertType.WARNING);
-                   alert.setTitle("Capacity Full");
-                   alert.setHeaderText("This slot is full for " + matchType);
-                   alert.setContentText("Booked: " + current + "/" + capacity + " players.");
-                   alert.show();
-                   return;
-               }
+            Player updatedPlayer = DatabaseManager.getPlayerById(player.getCmsId());
+            if (updatedPlayer != null) {
+                Session.setPlayer(updatedPlayer);
+            }
 
-               DatabaseManager.BookingResult result = DatabaseManager.bookSlotWithCredit(player.getCmsId(), slot.getId(), matchType);
-                if (!result.success) {
-                    Alert alert = new Alert(Alert.AlertType.ERROR);
-                    alert.setTitle("Booking Failed");
-                    alert.setHeaderText("Could not book slot");
-                    alert.setContentText(result.message);
-                    alert.show();
-                    return;
-                }
+            showThemedAlert(
+                    Alert.AlertType.INFORMATION,
+                    "Booking Confirmed",
+                    "Booked " + matchType + " successfully",
+                    "See you at the table!"
+            );
 
-                Player updatedPlayer = DatabaseManager.getPlayerById(player.getCmsId());
-                if (updatedPlayer != null) {
-                    Session.setPlayer(updatedPlayer);
-                }
-
-                Alert alert = new Alert(Alert.AlertType.INFORMATION);
-                alert.setTitle("Booking Confirmed");
-                alert.setHeaderText("Booked " + matchType + " successfully");
-                alert.setContentText("See you at the table!");
-                alert.show();
-
-                refreshSlotsForDay();
-            });
+            refreshSlotsForDay();
         }
 
+    }
+
+    private String showBookingTypeDialog(Slot slot) {
+        try {
+            FXMLLoader loader = new FXMLLoader(getClass().getResource("/com/tt/booking_match_type_dialog.fxml"));
+            Parent root = loader.load();
+
+            BookingMatchTypeDialogController controller = loader.getController();
+            controller.setSlotDetails(slot.getTableNumber(), slot.getTime());
+
+            Scene scene = new Scene(root);
+            UiTheme.apply(scene);
+
+            Stage owner = (Stage) dayLabel.getScene().getWindow();
+            Stage dialogStage = new Stage();
+            dialogStage.initOwner(owner);
+            dialogStage.initModality(Modality.WINDOW_MODAL);
+            dialogStage.initStyle(StageStyle.UNDECORATED);
+            dialogStage.setScene(scene);
+
+            toggleParentOverlay(true);
+            dialogStage.setOnHidden(event -> toggleParentOverlay(false));
+            dialogStage.setOnShown(event -> {
+                double x = owner.getX() + (owner.getWidth() - dialogStage.getWidth()) / 2;
+                double y = owner.getY() + (owner.getHeight() - dialogStage.getHeight()) / 2;
+                dialogStage.setX(x);
+                dialogStage.setY(y);
+            });
+
+            dialogStage.showAndWait();
+            return controller.getSelectedMatchType();
+        } catch (Exception e) {
+            showThemedAlert(
+                    Alert.AlertType.ERROR,
+                    "Booking Error",
+                    "Unable to open booking dialog",
+                    "Please try again."
+            );
+            return null;
+        }
+    }
+
+    private void toggleParentOverlay(boolean visible) {
+        if (modalOverlay == null) {
+            return;
+        }
+        modalOverlay.setVisible(visible);
+        modalOverlay.setManaged(visible);
+    }
+
+    private void showThemedAlert(Alert.AlertType type, String title, String header, String content) {
+        Alert alert = new Alert(type);
+        alert.setTitle(title);
+        alert.setHeaderText(header);
+        alert.setContentText(content);
+        UiTheme.apply(alert);
+        alert.show();
     }
 
     private void refreshSlotsForDay(){

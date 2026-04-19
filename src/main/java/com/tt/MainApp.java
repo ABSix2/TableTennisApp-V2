@@ -27,7 +27,7 @@ public class MainApp extends Application    //Application is the base class for 
 
         Scene scene = new Scene(loader.load(), 500, 600);      // hold the components of the fxml file that are loaded
         UiTheme.apply(scene);
-        stage.setTitle("TableUp");
+        stage.setTitle("🏓 TableUp");
         stage.setScene(scene);      // stage is the window
         stage.show();
     }

@@ -25,7 +25,7 @@
             </columns>
         </TableView>
         <Label fx:id="statusLabel" text="Status" />
-        <Button mnemonicParsing="false" onAction="#handleBack" styleClass="button secondary" text="Back to Dashboard" />
+        <Button mnemonicParsing="false" onAction="#handleBack" styleClass="button secondary" text="BACK TO DASHBOARD" />
     </children>
 </VBox>
 

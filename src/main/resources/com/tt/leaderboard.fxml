@@ -35,8 +35,8 @@
       </TableView>
       <HBox alignment="CENTER" spacing="12" styleClass="section-card">
          <children>
-            <Button mnemonicParsing="false" onAction="#handleRefresh" styleClass="button secondary" text="Refresh" />
-            <Button mnemonicParsing="false" onAction="#handleBack" text="Back to Dashboard" />
+            <Button mnemonicParsing="false" onAction="#handleRefresh" styleClass="button secondary" text="REFRESH" />
+            <Button mnemonicParsing="false" onAction="#handleBack" text="BACK TO DASHBOARD" />
          </children>
       </HBox>
    </children>

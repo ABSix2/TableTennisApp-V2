@@ -44,7 +44,7 @@
       <VBox alignment="TOP_CENTER" maxWidth="380.0" prefWidth="380.0" spacing="8">
          <children>
             <Button alignment="CENTER" contentDisplay="CENTER" maxWidth="360.0" mnemonicParsing="false" onAction="#handleSignUp" prefWidth="360.0" text="SIGN UP" />
-            <Label fx:id="errorLabel" text="ERROR!" textFill="#c10707" visible="false" />
+            <Label fx:id="errorLabel" styleClass="message-error" text="ERROR!" textFill="#c10707" visible="false" />
          </children>
       </VBox>
       <VBox alignment="TOP_CENTER" prefHeight="66.0" prefWidth="360.0" spacing="8">
