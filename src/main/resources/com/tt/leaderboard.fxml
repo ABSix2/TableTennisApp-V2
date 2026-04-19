@@ -5,6 +5,7 @@
 <?import javafx.scene.control.TableColumn?>
 <?import javafx.scene.control.TableView?>
 <?import javafx.scene.layout.HBox?>
+<?import javafx.geometry.Insets?>
 <?import javafx.scene.layout.Region?>
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
@@ -19,20 +20,27 @@
       </Label>
       <Label styleClass="subtitle-label" text="Ranking by score, win rate, matches, ELO, and name." />
       <Region prefHeight="4.0" />
-      <TableView fx:id="leaderboardTable" prefHeight="420.0" prefWidth="700.0">
-        <columns>
-          <TableColumn fx:id="rankColumn" prefWidth="50.0" text="RANK" />
-          <TableColumn fx:id="nameColumn" prefWidth="120.0" text="NAME" />
-            <TableColumn fx:id="cmsIdColumn" prefWidth="75.0" text="CMS ID" />
-            <TableColumn fx:id="scoreColumn" prefWidth="65.0" text="SCORE" />
-            <TableColumn fx:id="winsColumn" prefWidth="55.0" text="W" />
-            <TableColumn fx:id="lossesColumn" prefWidth="55.0" text="L" />
-            <TableColumn fx:id="noShowsColumn" prefWidth="65.0" text="NO SHOW" />
-            <TableColumn fx:id="matchesPlayedColumn" prefWidth="80.0" text="MATCHES" />
-            <TableColumn fx:id="winRateColumn" prefWidth="70.0" text="WIN RATE%" />
-            <TableColumn fx:id="eloColumn" prefWidth="65.0" text="ELO" />
-        </columns>
-      </TableView>
+      <HBox alignment="CENTER" maxWidth="1.7976931348623157E308">
+         <padding>
+            <Insets left="20.0" right="20.0" />
+         </padding>
+         <children>
+             <TableView fx:id="leaderboardTable" id="leaderboardTable" minWidth="870.0" maxWidth="870.0" prefWidth="870.0" prefHeight="420.0" style="-fx-alignment: CENTER;" HBox.hgrow="NEVER">
+              <columns>
+                <TableColumn fx:id="rankColumn" prefWidth="60.0" style="-fx-alignment: CENTER;" text="RANK" />
+                <TableColumn fx:id="nameColumn" prefWidth="150.0" style="-fx-alignment: CENTER;" text="NAME" />
+                  <TableColumn fx:id="cmsIdColumn" prefWidth="120.0" style="-fx-alignment: CENTER;" text="CMS ID" />
+                  <TableColumn fx:id="scoreColumn" prefWidth="80.0" style="-fx-alignment: CENTER;" text="SCORE" />
+                  <TableColumn fx:id="winsColumn" prefWidth="60.0" style="-fx-alignment: CENTER;" text="W" />
+                  <TableColumn fx:id="lossesColumn" prefWidth="60.0" style="-fx-alignment: CENTER;" text="L" />
+                  <TableColumn fx:id="noShowsColumn" prefWidth="80.0" style="-fx-alignment: CENTER;" text="NO SHOW" />
+                  <TableColumn fx:id="matchesPlayedColumn" prefWidth="80.0" style="-fx-alignment: CENTER;" text="MATCHES" />
+                  <TableColumn fx:id="winRateColumn" prefWidth="100.0" style="-fx-alignment: CENTER;" text="WIN RATE" />
+                  <TableColumn fx:id="eloColumn" prefWidth="80.0" style="-fx-alignment: CENTER;" text="ELO" />
+              </columns>
+            </TableView>
+         </children>
+      </HBox>
       <HBox alignment="CENTER" spacing="12" styleClass="section-card">
          <children>
             <Button mnemonicParsing="false" onAction="#handleRefresh" styleClass="button secondary" text="REFRESH" />

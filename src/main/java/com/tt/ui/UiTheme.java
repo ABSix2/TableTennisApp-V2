@@ -5,13 +5,18 @@ import javafx.animation.PauseTransition;
 import javafx.animation.ScaleTransition;
 import javafx.animation.SequentialTransition;
 import javafx.animation.TranslateTransition;
+import javafx.fxml.FXMLLoader;
 import javafx.scene.Node;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
+import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
 import javafx.scene.control.Dialog;
 import javafx.scene.control.DialogPane;
 import javafx.scene.control.Label;
+import javafx.stage.Modality;
+import javafx.stage.Stage;
+import javafx.stage.StageStyle;
 import javafx.util.Duration;
 
 import java.util.Objects;
@@ -76,6 +81,57 @@ public final class UiTheme {
 		}
 
 		decorate(pane);
+	}
+
+	public static void switchScene(Stage stage, Parent root) {
+		if (stage == null || root == null) {
+			return;
+		}
+
+		boolean wasMaximized = stage.isMaximized();
+		boolean wasFullScreen = stage.isFullScreen();
+
+		Scene current = stage.getScene();
+		double width = current != null ? current.getWidth() : stage.getWidth();
+		double height = current != null ? current.getHeight() : stage.getHeight();
+
+		Scene scene = new Scene(root, Math.max(width, 1), Math.max(height, 1));
+		apply(scene);
+		stage.setScene(scene);
+		stage.setMaximized(wasMaximized);
+		stage.setFullScreen(wasFullScreen);
+	}
+
+	public static void showMessage(Stage owner, Alert.AlertType type, String title, String header, String content) {
+		if (owner == null) {
+			return;
+		}
+
+		try {
+			FXMLLoader loader = new FXMLLoader(UiTheme.class.getResource("/com/tt/app_message_dialog.fxml"));
+			Parent root = loader.load();
+			AppMessageDialogController controller = loader.getController();
+			controller.configure(type, title, header, content);
+
+			Stage dialogStage = new Stage();
+			dialogStage.initOwner(owner);
+			dialogStage.initModality(Modality.WINDOW_MODAL);
+			dialogStage.initStyle(StageStyle.UNDECORATED);
+			controller.setStage(dialogStage);
+
+			Scene scene = new Scene(root);
+			apply(scene);
+			dialogStage.setScene(scene);
+			dialogStage.setOnShown(event -> {
+				double x = owner.getX() + (owner.getWidth() - dialogStage.getWidth()) / 2;
+				double y = owner.getY() + (owner.getHeight() - dialogStage.getHeight()) / 2;
+				dialogStage.setX(x);
+				dialogStage.setY(y);
+			});
+			dialogStage.showAndWait();
+		} catch (Exception e) {
+			System.out.println("Could not open themed popup: " + e.getMessage());
+		}
 	}
 
 	private static void decorate(Node node) {

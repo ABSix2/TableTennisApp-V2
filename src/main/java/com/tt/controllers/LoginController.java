@@ -9,7 +9,6 @@ import javafx.scene.control.Label;
 import javafx.scene.control.PasswordField;
 import javafx.scene.control.TextField;
 import javafx.fxml.FXMLLoader;
-import javafx.scene.Scene;
 import javafx.stage.Stage;
 
 public class LoginController
@@ -44,10 +43,8 @@ public class LoginController
                 FXMLLoader loader = new FXMLLoader(
                         getClass().getResource("/com/tt/dashboard.fxml")
                 );
-                Scene scene = new Scene(loader.load(), 500, 650);
-                UiTheme.apply(scene);
                 Stage stage = (Stage) cmsField.getScene().getWindow();
-                stage.setScene(scene);
+                UiTheme.switchScene(stage, loader.load());
             } catch (Exception e) {
                 System.out.println("Error opening signup: " + e.getMessage());
             }
@@ -67,10 +64,8 @@ public class LoginController
             FXMLLoader loader = new FXMLLoader(
                     getClass().getResource("/com/tt/signup.fxml")
             );
-            Scene scene = new Scene(loader.load(), 500, 650);
-            UiTheme.apply(scene);
             Stage stage = (Stage) cmsField.getScene().getWindow();
-            stage.setScene(scene);
+            UiTheme.switchScene(stage, loader.load());
         } catch (Exception e) {
             System.out.println("Error opening signup: " + e.getMessage());
         }

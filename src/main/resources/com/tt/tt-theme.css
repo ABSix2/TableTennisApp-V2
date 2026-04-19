@@ -251,23 +251,33 @@
 }
 
 .tt-root .table-row-cell.rank-1 {
-    -fx-border-color: transparent transparent transparent #ffd700;
-    -fx-border-width: 0 0 0 3;
+    -fx-border-color: transparent transparent #1e2a3a transparent;
+    -fx-border-width: 0 0 1 0;
 }
 
 .tt-root .table-row-cell.rank-2 {
-    -fx-border-color: transparent transparent transparent #c0c0c0;
-    -fx-border-width: 0 0 0 3;
+    -fx-border-color: transparent transparent #1e2a3a transparent;
+    -fx-border-width: 0 0 1 0;
 }
 
 .tt-root .table-row-cell.rank-3 {
-    -fx-border-color: transparent transparent transparent #cd7f32;
-    -fx-border-width: 0 0 0 3;
+    -fx-border-color: transparent transparent #1e2a3a transparent;
+    -fx-border-width: 0 0 1 0;
 }
 
 .tt-root .table-cell {
     -fx-text-fill: #ffffff;
     -fx-alignment: CENTER_LEFT;
+}
+
+/* Leaderboard uses fully centered cell and header alignment. */
+.tt-root #leaderboardTable .table-cell {
+    -fx-alignment: CENTER;
+}
+
+.tt-root #leaderboardTable .column-header .label {
+    -fx-alignment: CENTER;
+    -fx-text-alignment: CENTER;
 }
 
 .tt-root #statusLabel,

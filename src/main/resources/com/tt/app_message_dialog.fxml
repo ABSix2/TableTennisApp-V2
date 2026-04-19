@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+
+<VBox fx:id="rootContainer" alignment="TOP_LEFT" prefHeight="250.0" prefWidth="420.0" spacing="14" styleClass="app-modal,app-modal-info" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.tt.ui.AppMessageDialogController">
+    <padding>
+        <Insets bottom="18.0" left="18.0" right="18.0" top="16.0" />
+    </padding>
+    <children>
+        <HBox alignment="CENTER_LEFT" spacing="8" styleClass="app-modal-header">
+            <children>
+                <Label fx:id="titleLabel" styleClass="app-modal-title" text="Notice" />
+                <Region HBox.hgrow="ALWAYS" />
+                <Button mnemonicParsing="false" onAction="#handleClose" styleClass="app-modal-close" text="X" />
+            </children>
+        </HBox>
+
+        <Label fx:id="headerLabel" styleClass="app-modal-headline" text="Update" wrapText="true" />
+        <Label fx:id="contentLabel" styleClass="subtitle-label" text="Details" wrapText="true" />
+
+        <Region prefHeight="10" VBox.vgrow="ALWAYS" />
+
+        <HBox alignment="CENTER_RIGHT">
+            <children>
+                <Button mnemonicParsing="false" onAction="#handleOk" styleClass="app-modal-confirm" text="OK" />
+            </children>
+        </HBox>
+    </children>
+</VBox>
+

@@ -6,8 +6,6 @@ import com.tt.models.Player;
 import com.tt.ui.UiTheme;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
-import javafx.scene.Scene;
-import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.TableColumn;
@@ -117,23 +115,24 @@ public class LiveBoardController {
         }
 
         DatabaseManager.OperationResult result = DatabaseManager.quickMatchSinglesNow(player.getCmsId(), selected.getCmsId());
+        Stage owner = (Stage) availabilityTable.getScene().getWindow();
         if (!result.success) {
-            Alert alert = new Alert(Alert.AlertType.WARNING);
-            alert.setTitle("Quick Match Failed");
-            alert.setHeaderText("Could not auto-book slot");
-            alert.setContentText(result.message);
-            alert.show();
+            UiTheme.showMessage(owner,
+                    javafx.scene.control.Alert.AlertType.WARNING,
+                    "Quick Match Failed",
+                    "Could not auto-book slot",
+                    result.message);
             infoLabel.setText(result.message);
             refreshCurrentPlayer();
             refreshAvailabilityList();
             return;
         }
 
-        Alert alert = new Alert(Alert.AlertType.INFORMATION);
-        alert.setTitle("Quick Match Confirmed");
-        alert.setHeaderText("Singles slot booked for both players");
-        alert.setContentText(result.message);
-        alert.show();
+        UiTheme.showMessage(owner,
+                javafx.scene.control.Alert.AlertType.INFORMATION,
+                "Quick Match Confirmed",
+                "Singles slot booked for both players",
+                result.message);
 
         refreshCurrentPlayer();
         refreshAvailabilityList();
@@ -146,10 +145,8 @@ public class LiveBoardController {
             FXMLLoader loader = new FXMLLoader(
                 getClass().getResource("/com/tt/dashboard.fxml")
             );
-            Scene scene = new Scene(loader.load(), 500, 650);
-            UiTheme.apply(scene);
             Stage stage = (Stage) availabilityTable.getScene().getWindow();
-            stage.setScene(scene);
+            UiTheme.switchScene(stage, loader.load());
             stage.show();
         } catch (Exception e) {
             infoLabel.setText("Could not navigate back to dashboard.");

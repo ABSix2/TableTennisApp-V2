@@ -7,7 +7,6 @@ import com.tt.models.Slot;
 import com.tt.ui.UiTheme;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
-import javafx.scene.Scene;
 import javafx.scene.control.ComboBox;
 import javafx.scene.control.Label;
 import javafx.stage.Stage;
@@ -195,10 +194,8 @@ public class MatchResultController {
             FXMLLoader loader = new FXMLLoader(
                     getClass().getResource("/com/tt/dashboard.fxml")
             );
-            Scene scene = new Scene(loader.load(), 500, 650);
-            UiTheme.apply(scene);
             Stage stage = (Stage) statusLabel.getScene().getWindow();
-            stage.setScene(scene);
+            UiTheme.switchScene(stage, loader.load());
         } catch (Exception e) {
             System.out.println("Error going back to dashboard: " + e.getMessage());
         }

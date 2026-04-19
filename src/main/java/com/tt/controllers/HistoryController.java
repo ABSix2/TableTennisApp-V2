@@ -5,7 +5,6 @@ import com.tt.database.DatabaseManager;
 import com.tt.ui.UiTheme;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
-import javafx.scene.Scene;
 import javafx.scene.control.Label;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
@@ -74,10 +73,8 @@ public class HistoryController {
     private void handleBack() {
         try {
             FXMLLoader loader = new FXMLLoader(getClass().getResource("/com/tt/dashboard.fxml"));
-            Scene scene = new Scene(loader.load(), 500, 650);
-            UiTheme.apply(scene);
             Stage stage = (Stage) historyTable.getScene().getWindow();
-            stage.setScene(scene);
+            UiTheme.switchScene(stage, loader.load());
             stage.show();
         } catch (Exception e) {
             statusLabel.setText("Could not go back to dashboard.");

@@ -7,7 +7,6 @@ import com.tt.ui.UiTheme;
 import javafx.fxml.FXML;
 import javafx.scene.control.Label;
 import javafx.fxml.FXMLLoader;
-import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.stage.Stage;
 
@@ -47,9 +46,7 @@ public class DashboardController {
             FXMLLoader loader = new FXMLLoader(
                     getClass().getResource("/com/tt/booking.fxml")
             );
-            Scene scene = new Scene(loader.load(), 500, 650);
-            UiTheme.apply(scene);
-            stage.setScene(scene);
+            UiTheme.switchScene(stage, loader.load());
             stage.show();
         } catch (Exception e) {
             System.out.println("Error opening booking: " + e.getMessage());
@@ -64,9 +61,7 @@ public class DashboardController {
             FXMLLoader loader = new FXMLLoader(
                     getClass().getResource("/com/tt/leaderboard.fxml")
             );
-            Scene scene = new Scene(loader.load(), 500, 650);
-            UiTheme.apply(scene);
-            stage.setScene(scene);
+            UiTheme.switchScene(stage, loader.load());
             stage.show();
         } catch (Exception e) {
             System.out.println("Error opening leaderboard: " + e.getMessage());
@@ -80,9 +75,7 @@ public class DashboardController {
             FXMLLoader loader = new FXMLLoader(
                     getClass().getResource("/com/tt/match_result.fxml")
             );
-            Scene scene = new Scene(loader.load(), 500, 650);
-            UiTheme.apply(scene);
-            stage.setScene(scene);
+            UiTheme.switchScene(stage, loader.load());
             stage.show();
         } catch (Exception e) {
             System.out.println("Error opening Matches " + e.getMessage());
@@ -96,9 +89,7 @@ public class DashboardController {
             FXMLLoader loader = new FXMLLoader(
                     getClass().getResource("/com/tt/live_board.fxml")
             );
-            Scene scene = new Scene(loader.load(), 760, 650);
-            UiTheme.apply(scene);
-            stage.setScene(scene);
+            UiTheme.switchScene(stage, loader.load());
             stage.show();
         } catch (Exception e) {
             System.out.println("Error opening live board: " + e.getMessage());
@@ -115,9 +106,7 @@ public class DashboardController {
             FXMLLoader loader = new FXMLLoader(
                     getClass().getResource("/com/tt/login.fxml")
             );
-            Scene scene = new Scene(loader.load(), 500, 600);
-            UiTheme.apply(scene);
-            stage.setScene(scene);
+            UiTheme.switchScene(stage, loader.load());
             stage.show();
         } catch (Exception e) {
             System.out.println("Logout error: " + e.getMessage());
@@ -147,9 +136,7 @@ public class DashboardController {
             FXMLLoader loader = new FXMLLoader(
                     getClass().getResource("/com/tt/history.fxml")
             );
-            Scene scene = new Scene(loader.load(), 700, 650);
-            UiTheme.apply(scene);
-            stage.setScene(scene);
+            UiTheme.switchScene(stage, loader.load());
             stage.show();
         } catch (Exception e) {
             System.out.println("Error opening history: " + e.getMessage());

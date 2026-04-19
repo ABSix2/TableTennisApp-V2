@@ -61,7 +61,8 @@ public class BookingController {
                 continue;
             }
             Button btn = new Button(buildSlotButtonText(slot));
-            btn.setPrefWidth(150);
+            btn.setPrefWidth(240);
+            btn.setMaxWidth(260);
             btn.setPrefHeight(50);
             btn.setWrapText(true);
             btn.setOnAction(e -> handleSlotClick(slot));
@@ -79,10 +80,8 @@ public class BookingController {
              FXMLLoader loader = new FXMLLoader(
                     getClass().getResource("/com/tt/dashboard.fxml")
             );
-            Scene scene = new Scene(loader.load(), 500, 650);
-            UiTheme.apply(scene);
             Stage stage = (Stage) dayLabel.getScene().getWindow();
-            stage.setScene(scene);
+            UiTheme.switchScene(stage, loader.load());
         } catch (Exception e) {
             System.out.println("Error going back: " + e.getMessage());
             e.printStackTrace();
@@ -188,14 +187,13 @@ public class BookingController {
             BookingMatchTypeDialogController controller = loader.getController();
             controller.setSlotDetails(slot.getTableNumber(), slot.getTime());
 
-            Scene scene = new Scene(root);
-            UiTheme.apply(scene);
-
             Stage owner = (Stage) dayLabel.getScene().getWindow();
             Stage dialogStage = new Stage();
             dialogStage.initOwner(owner);
             dialogStage.initModality(Modality.WINDOW_MODAL);
             dialogStage.initStyle(StageStyle.UNDECORATED);
+            Scene scene = new Scene(root);
+            UiTheme.apply(scene);
             dialogStage.setScene(scene);
 
             toggleParentOverlay(true);
@@ -229,12 +227,8 @@ public class BookingController {
     }
 
     private void showThemedAlert(Alert.AlertType type, String title, String header, String content) {
-        Alert alert = new Alert(type);
-        alert.setTitle(title);
-        alert.setHeaderText(header);
-        alert.setContentText(content);
-        UiTheme.apply(alert);
-        alert.show();
+        Stage owner = (Stage) dayLabel.getScene().getWindow();
+        UiTheme.showMessage(owner, type, title, header, content);
     }
 
     private void refreshSlotsForDay(){
@@ -258,7 +252,8 @@ public class BookingController {
             if (isPastSlot(slot))
                 continue;
             Button btn = new Button(buildSlotButtonText(slot));
-            btn.setPrefWidth(150);
+            btn.setPrefWidth(240);
+            btn.setMaxWidth(260);
             btn.setPrefHeight(50);
             btn.setWrapText(true);
             btn.setOnAction(e -> handleSlotClick(slot));

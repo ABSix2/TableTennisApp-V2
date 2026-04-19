@@ -3,17 +3,18 @@ package com.tt.controllers;
 import java.util.List;
 import com.tt.database.DatabaseManager;
 import com.tt.ui.UiTheme;
+import javafx.geometry.Pos;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
-import javafx.scene.Scene;
+import javafx.scene.control.TableCell;
 import javafx.scene.control.TableColumn; //class that represents column of the table
-import javafx.scene.control.TableRow;
 import javafx.scene.control.TableView;  // class that represents the whole table
 import javafx.scene.control.cell.PropertyValueFactory; //special class that connects your data to the table
 import javafx.stage.Stage;
 
 
 
+@SuppressWarnings("unused")
 public class LeaderboardController {
     @FXML private TableView<LeaderboardEntry> leaderboardTable;
 
@@ -31,16 +32,16 @@ public class LeaderboardController {
 
     public static class LeaderboardEntry
     {
-        private int rank;
-        private String name;
-        private String cmsId;
-        private int wins;
-        private int losses;
-        private int noShows;
-        private int matchesPlayed;
-        private String winRate;
-        private int elo;
-        private int score;
+        private final int rank;
+        private final String name;
+        private final String cmsId;
+        private final int wins;
+        private final int losses;
+        private final int noShows;
+        private final int matchesPlayed;
+        private final String winRate;
+        private final int elo;
+        private final int score;
 
         public LeaderboardEntry(int rank, String name, String cmsId, int wins, int losses, int noShows, int matchesPlayed, String winRate, int elo, int score)
         {
@@ -81,24 +82,31 @@ public class LeaderboardController {
         eloColumn.setCellValueFactory(new PropertyValueFactory<>("elo"));
         scoreColumn.setCellValueFactory(new PropertyValueFactory<>("score"));
 
-        leaderboardTable.setRowFactory(table -> new TableRow<>() {
-            @Override
-            protected void updateItem(LeaderboardEntry entry, boolean empty) {
-                super.updateItem(entry, empty);
-                getStyleClass().removeAll("rank-1", "rank-2", "rank-3");
-                if (empty || entry == null) {
-                    return;
-                }
+        // Keep the table at its natural width so the full column group can stay centered.
+        leaderboardTable.setColumnResizePolicy(TableView.UNCONSTRAINED_RESIZE_POLICY);
 
-                if (entry.getRank() == 1) {
-                    getStyleClass().add("rank-1");
-                } else if (entry.getRank() == 2) {
-                    getStyleClass().add("rank-2");
-                } else if (entry.getRank() == 3) {
-                    getStyleClass().add("rank-3");
-                }
-            }
-        });
+        setFixedWidth(rankColumn, 60);
+        setFixedWidth(nameColumn, 150);
+        setFixedWidth(cmsIdColumn, 120);
+        setFixedWidth(scoreColumn, 80);
+        setFixedWidth(winsColumn, 60);
+        setFixedWidth(lossesColumn, 60);
+        setFixedWidth(noShowsColumn, 80);
+        setFixedWidth(matchesPlayedColumn, 80);
+        setFixedWidth(winRateColumn, 100);
+        setFixedWidth(eloColumn, 80);
+
+        setCenteredCellFactory(rankColumn);
+        setCenteredCellFactory(nameColumn);
+        setCenteredCellFactory(cmsIdColumn);
+        setCenteredCellFactory(scoreColumn);
+        setCenteredCellFactory(winsColumn);
+        setCenteredCellFactory(lossesColumn);
+        setCenteredCellFactory(noShowsColumn);
+        setCenteredCellFactory(matchesPlayedColumn);
+        setCenteredCellFactory(winRateColumn);
+        setCenteredCellFactory(eloColumn);
+
 
         loadLeaderboard();
     }
@@ -142,13 +150,28 @@ public class LeaderboardController {
             FXMLLoader loader = new FXMLLoader(
                     getClass().getResource("/com/tt/dashboard.fxml")
             );
-            Scene scene = new Scene(loader.load(), 500, 650);
-            UiTheme.apply(scene);
             Stage stage = (Stage) leaderboardTable.getScene().getWindow();
-            stage.setScene(scene);
+            UiTheme.switchScene(stage, loader.load());
         } catch (Exception e) {
             System.out.println("Error going back to dashboard: " + e.getMessage());
         }
+    }
+
+    private <T> void setFixedWidth(TableColumn<LeaderboardEntry, T> column, double width) {
+        column.setMinWidth(width);
+        column.setPrefWidth(width);
+        column.setMaxWidth(width);
+    }
+
+    private <T> void setCenteredCellFactory(TableColumn<LeaderboardEntry, T> column) {
+        column.setCellFactory(tableColumn -> new TableCell<>() {
+            @Override
+            protected void updateItem(T item, boolean empty) {
+                super.updateItem(item, empty);
+                setAlignment(Pos.CENTER);
+                setText(empty || item == null ? null : item.toString());
+            }
+        });
     }
 
 

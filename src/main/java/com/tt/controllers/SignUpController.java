@@ -4,7 +4,6 @@ import com.tt.database.DatabaseManager;
 import com.tt.ui.UiTheme;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
-import javafx.scene.Scene;
 import javafx.scene.control.Label;
 import javafx.scene.control.PasswordField;
 import javafx.scene.control.TextField;
@@ -69,10 +68,8 @@ public class SignUpController
             FXMLLoader loader = new FXMLLoader(
                     getClass().getResource("/com/tt/login.fxml")
             );
-            Scene scene = new Scene(loader.load(), 500, 650);
-            UiTheme.apply(scene);
             Stage stage = (Stage) nameField.getScene().getWindow();
-            stage.setScene(scene);
+            UiTheme.switchScene(stage, loader.load());
         } catch (Exception e) {
             System.out.println("Error going back to login: " + e.getMessage());
         }
