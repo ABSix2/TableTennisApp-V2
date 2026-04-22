@@ -68,6 +68,7 @@ public class LiveBoardController {
         cmsColumn.setCellValueFactory(new PropertyValueFactory<>("cmsId"));
         eloColumn.setCellValueFactory(new PropertyValueFactory<>("elo"));
         updatedColumn.setCellValueFactory(new PropertyValueFactory<>("updatedAt"));
+        availabilityTable.setColumnResizePolicy(TableView.CONSTRAINED_RESIZE_POLICY);
 
         refreshCurrentPlayer();
         refreshAvailabilityList();

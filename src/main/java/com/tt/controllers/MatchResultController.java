@@ -54,7 +54,9 @@ public class MatchResultController {
                 DatabaseManager.getEligibleSlotsForResultEntry(Session.getPlayer().getCmsId());
 
         for (Slot slot : eligibleSlots) {
-            String label = slot.getDay() + " | " + slot.getTime() + " | Table " + slot.getTableId();
+            String dayOrDate = firstNonBlank(slot.getDay(), slot.getSlotDate(), "Slot " + slot.getId());
+            String timeText = firstNonBlank(slot.getTime(), "Time N/A");
+            String label = dayOrDate + " | " + timeText + " | Table " + slot.getTableId();
             slotLabelToId.put(label, slot.getId());
             slotCombo.getItems().add(label);
         }
@@ -199,6 +201,15 @@ public class MatchResultController {
         } catch (Exception e) {
             System.out.println("Error going back to dashboard: " + e.getMessage());
         }
+    }
+
+    private static String firstNonBlank(String... values) {
+        for (String value : values) {
+            if (value != null && !value.isBlank()) {
+                return value;
+            }
+        }
+        return "";
     }
 
 

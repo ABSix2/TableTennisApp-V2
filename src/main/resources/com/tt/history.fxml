@@ -8,7 +8,7 @@
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
 
-<VBox alignment="CENTER" spacing="12" style="-fx-padding: 26;" styleClass="screen-card" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.tt.controllers.HistoryController">
+<VBox alignment="CENTER" fillWidth="false" spacing="12" style="-fx-padding: 26;" styleClass="screen-card" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.tt.controllers.HistoryController">
     <children>
         <Label styleClass="title-label" text="My History">
             <font>
@@ -17,7 +17,7 @@
         </Label>
         <Label styleClass="subtitle-label" text="Timeline of your matches and penalties." />
         <Region prefHeight="4.0" />
-        <TableView fx:id="historyTable" prefHeight="420.0" prefWidth="680.0">
+        <TableView fx:id="historyTable" id="historyTable" prefHeight="420.0" prefWidth="680.0">
             <columns>
                 <TableColumn fx:id="dateColumn" prefWidth="170.0" text="DATE/TIME" />
                 <TableColumn fx:id="categoryColumn" prefWidth="120.0" text="TYPE" />

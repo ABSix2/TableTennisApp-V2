@@ -1414,9 +1414,9 @@ public class DatabaseManager {
 
         stats.sort(
                 Comparator.comparingInt((PlayerStats s) -> s.rankingScore).reversed()
-                        .thenComparingDouble((PlayerStats s) -> s.winRate).reversed()
-                        .thenComparingInt((PlayerStats s) -> s.matchesPlayed).reversed()
-                        .thenComparingInt((PlayerStats s) -> s.eloRating).reversed()
+                        .thenComparing(Comparator.comparingDouble((PlayerStats s) -> s.winRate).reversed())
+                        .thenComparing(Comparator.comparingInt((PlayerStats s) -> s.matchesPlayed).reversed())
+                        .thenComparing(Comparator.comparingInt((PlayerStats s) -> s.eloRating).reversed())
                         .thenComparing(s -> s.name, String.CASE_INSENSITIVE_ORDER)
         );
 

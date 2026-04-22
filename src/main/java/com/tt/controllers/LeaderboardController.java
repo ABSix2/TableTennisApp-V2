@@ -8,6 +8,7 @@ import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.control.TableCell;
 import javafx.scene.control.TableColumn; //class that represents column of the table
+import javafx.scene.control.TableRow;
 import javafx.scene.control.TableView;  // class that represents the whole table
 import javafx.scene.control.cell.PropertyValueFactory; //special class that connects your data to the table
 import javafx.stage.Stage;
@@ -106,6 +107,23 @@ public class LeaderboardController {
         setCenteredCellFactory(matchesPlayedColumn);
         setCenteredCellFactory(winRateColumn);
         setCenteredCellFactory(eloColumn);
+
+        leaderboardTable.setRowFactory(table -> new TableRow<>() {
+            @Override
+            protected void updateItem(LeaderboardEntry item, boolean empty) {
+                super.updateItem(item, empty);
+                getStyleClass().removeAll("rank-1", "rank-2", "rank-3");
+                if (!empty && item != null) {
+                    switch (item.getRank()) {
+                        case 1 -> getStyleClass().add("rank-1");
+                        case 2 -> getStyleClass().add("rank-2");
+                        case 3 -> getStyleClass().add("rank-3");
+                        default -> {
+                        }
+                    }
+                }
+            }
+        });
 
 
         loadLeaderboard();

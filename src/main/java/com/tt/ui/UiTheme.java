@@ -98,6 +98,9 @@ public final class UiTheme {
 		Scene scene = new Scene(root, Math.max(width, 1), Math.max(height, 1));
 		apply(scene);
 		stage.setScene(scene);
+		if (!wasMaximized && !wasFullScreen) {
+			stage.sizeToScene();
+		}
 		stage.setMaximized(wasMaximized);
 		stage.setFullScreen(wasFullScreen);
 	}

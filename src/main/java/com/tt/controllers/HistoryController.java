@@ -49,6 +49,7 @@ public class HistoryController {
         dateColumn.setCellValueFactory(new PropertyValueFactory<>("happenedAt"));
         categoryColumn.setCellValueFactory(new PropertyValueFactory<>("category"));
         detailsColumn.setCellValueFactory(new PropertyValueFactory<>("details"));
+        historyTable.setColumnResizePolicy(TableView.CONSTRAINED_RESIZE_POLICY);
 
         if (Session.getPlayer() == null) {
             statusLabel.setText("No logged-in player.");

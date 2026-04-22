@@ -198,10 +198,32 @@
 }
 
 .tt-root .combo-box .arrow,
-.tt-root .combo-box .arrow-button,
-.tt-root .combo-box .list-cell {
+.tt-root .combo-box .arrow-button {
     -fx-background-color: transparent;
+}
+
+.tt-root .combo-box .list-cell,
+.tt-root .combo-box .text {
     -fx-text-fill: #ffffff;
+}
+
+.combo-box-popup .list-view {
+    -fx-background-color: #111827;
+    -fx-border-color: #2a3a4a;
+}
+
+.combo-box-popup .list-view .list-cell {
+    -fx-background-color: #111827;
+    -fx-text-fill: #ffffff;
+}
+
+.combo-box-popup .list-view .list-cell:hover {
+    -fx-background-color: #1e2a3a;
+}
+
+.combo-box-popup .list-view .list-cell:selected {
+    -fx-background-color: #25374a;
+    -fx-text-fill: #00e5ff;
 }
 
 .tt-root .table-view {
@@ -251,18 +273,66 @@
 }
 
 .tt-root .table-row-cell.rank-1 {
-    -fx-border-color: transparent transparent #1e2a3a transparent;
-    -fx-border-width: 0 0 1 0;
+    -fx-background-color: #3a2f05;
+    -fx-border-color: transparent transparent #d4af37 transparent;
+    -fx-border-width: 0 0 2 0;
+}
+
+.tt-root .table-row-cell.rank-1:odd {
+    -fx-background-color: #4a3b07;
+}
+
+.tt-root .table-row-cell.rank-1:filled:hover {
+    -fx-background-color: #5a4808;
+}
+
+.tt-root .table-row-cell.rank-1:filled:selected,
+.tt-root .table-row-cell.rank-1:filled:selected:hover {
+    -fx-background-color: #6a5409;
+    -fx-border-color: transparent transparent #ffe58a transparent;
+    -fx-border-width: 0 0 2 0;
 }
 
 .tt-root .table-row-cell.rank-2 {
-    -fx-border-color: transparent transparent #1e2a3a transparent;
-    -fx-border-width: 0 0 1 0;
+    -fx-background-color: #343434;
+    -fx-border-color: transparent transparent #c0c0c0 transparent;
+    -fx-border-width: 0 0 2 0;
+}
+
+.tt-root .table-row-cell.rank-2:odd {
+    -fx-background-color: #404040;
+}
+
+.tt-root .table-row-cell.rank-2:filled:hover {
+    -fx-background-color: #4d4d4d;
+}
+
+.tt-root .table-row-cell.rank-2:filled:selected,
+.tt-root .table-row-cell.rank-2:filled:selected:hover {
+    -fx-background-color: #595959;
+    -fx-border-color: transparent transparent #eeeeee transparent;
+    -fx-border-width: 0 0 2 0;
 }
 
 .tt-root .table-row-cell.rank-3 {
-    -fx-border-color: transparent transparent #1e2a3a transparent;
-    -fx-border-width: 0 0 1 0;
+    -fx-background-color: #3b2512;
+    -fx-border-color: transparent transparent #cd7f32 transparent;
+    -fx-border-width: 0 0 2 0;
+}
+
+.tt-root .table-row-cell.rank-3:odd {
+    -fx-background-color: #4a2e17;
+}
+
+.tt-root .table-row-cell.rank-3:filled:hover {
+    -fx-background-color: #5a381c;
+}
+
+.tt-root .table-row-cell.rank-3:filled:selected,
+.tt-root .table-row-cell.rank-3:filled:selected:hover {
+    -fx-background-color: #6a4321;
+    -fx-border-color: transparent transparent #e7a56b transparent;
+    -fx-border-width: 0 0 2 0;
 }
 
 .tt-root .table-cell {
@@ -276,6 +346,25 @@
 }
 
 .tt-root #leaderboardTable .column-header .label {
+    -fx-alignment: CENTER;
+    -fx-text-alignment: CENTER;
+}
+
+/* Live availability board also uses centered cell and header alignment. */
+.tt-root #availabilityTable .table-cell {
+    -fx-alignment: CENTER;
+}
+
+.tt-root #availabilityTable .column-header .label {
+    -fx-alignment: CENTER;
+    -fx-text-alignment: CENTER;
+}
+
+.tt-root #historyTable .table-cell {
+    -fx-alignment: CENTER;
+}
+
+.tt-root #historyTable .column-header .label {
     -fx-alignment: CENTER;
     -fx-text-alignment: CENTER;
 }
