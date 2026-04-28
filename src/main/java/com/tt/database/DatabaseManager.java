@@ -9,11 +9,16 @@ import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 import java.sql.Statement;
+import java.io.IOException;
 import java.time.DayOfWeek;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.time.LocalTime;
 import java.time.format.DateTimeFormatter;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.nio.file.Paths;
+import java.nio.file.StandardCopyOption;
 import java.time.temporal.TemporalAdjusters;
 import java.util.ArrayList;
 import java.util.Collections;
@@ -45,8 +50,40 @@ public class DatabaseManager {
     private static final DateTimeFormatter DB_DATE_TIME_FORMAT = DateTimeFormatter.ofPattern("yyyy-MM-dd HH:mm:ss");
 
     public static Connection getConnection() throws SQLException {
-        String dbUrl = System.getProperty("tt.db.url", "jdbc:sqlite:tabletennis.db");
+        String dbUrl = System.getProperty("tt.db.url");
+        if (dbUrl == null || dbUrl.trim().isEmpty()) {
+            dbUrl = "jdbc:sqlite:" + resolveDefaultDatabasePath();
+        }
         return DriverManager.getConnection(dbUrl);
+    }
+
+    private static String resolveDefaultDatabasePath() throws SQLException {
+        try {
+            String localAppData = System.getenv("LOCALAPPDATA");
+            Path dbDirectory;
+
+            if (localAppData != null && !localAppData.trim().isEmpty()) {
+                dbDirectory = Paths.get(localAppData, "TableTennisApp");
+            } else {
+                dbDirectory = Paths.get(System.getProperty("user.home"), ".tabletennisapp");
+            }
+
+            Files.createDirectories(dbDirectory);
+            Path preferredDb = dbDirectory.resolve("tabletennis.db").toAbsolutePath().normalize();
+            if (Files.exists(preferredDb)) {
+                return preferredDb.toString();
+            }
+
+            Path workspaceDb = Paths.get("tabletennis.db").toAbsolutePath().normalize();
+            if (Files.exists(workspaceDb) && !workspaceDb.equals(preferredDb)) {
+                // One-time migration to keep existing data when moving from workspace DB to app-data DB.
+                Files.copy(workspaceDb, preferredDb, StandardCopyOption.REPLACE_EXISTING);
+            }
+
+            return preferredDb.toString();
+        } catch (IOException e) {
+            throw new SQLException("Unable to create the application database directory.", e);
+        }
     }
 
     public static void initializeDatabase() {
@@ -58,6 +95,7 @@ public class DatabaseManager {
             applyMigrations(conn, stmt);
             createIndexes(stmt);
             seedPingPongTables(conn);
+            ensureDefaultAdmin(conn);
             backfillSlotDatesIfMissing(conn);
             backfillBookingDateTimes(conn);
             resetWeeklyCreditsIfNeeded(conn);
@@ -238,8 +276,8 @@ public class DatabaseManager {
         }
 
         String resultExpr = columnExists(conn, "matches", "winner_cms_2")
-                ? "CASE WHEN mp.cms_id = m.winner_cms OR mp.cms_id = m.winner_cms_2 THEN 'WINNER' ELSE 'LOSER' END"
-                : "CASE WHEN mp.cms_id = m.winner_cms THEN 'WINNER' ELSE 'LOSER' END";
+                ? "CASE WHEN match_players.cms_id = m.winner_cms OR match_players.cms_id = m.winner_cms_2 THEN 'WINNER' ELSE 'LOSER' END"
+                : "CASE WHEN match_players.cms_id = m.winner_cms THEN 'WINNER' ELSE 'LOSER' END";
 
         String sql = """
             UPDATE match_players
@@ -257,12 +295,62 @@ public class DatabaseManager {
     }
 
     private static void createIndexes(Statement stmt) throws SQLException {
-        stmt.execute("CREATE UNIQUE INDEX IF NOT EXISTS idx_slots_unique ON slots(table_id, slot_date, time)");
-        stmt.execute("CREATE INDEX IF NOT EXISTS idx_bookings_slot_status ON bookings(slot_id, status)");
-        stmt.execute("CREATE INDEX IF NOT EXISTS idx_bookings_cms_status ON bookings(cms_id, status)");
-        stmt.execute("CREATE UNIQUE INDEX IF NOT EXISTS idx_match_players_unique ON match_players(match_id, cms_id)");
-        stmt.execute("CREATE UNIQUE INDEX IF NOT EXISTS idx_penalty_logs_booking ON penalty_logs(booking_id) WHERE booking_id IS NOT NULL");
-        stmt.execute("CREATE INDEX IF NOT EXISTS idx_live_availability_active ON live_availability(is_available, expires_at)");
+        // Drop existing indexes if they exist to avoid conflicts
+        try {
+            stmt.execute("DROP INDEX IF EXISTS idx_slots_unique");
+        } catch (SQLException e) {
+            // Index might not exist, continue
+        }
+
+        // Remove duplicate slots before creating unique index
+        try {
+            stmt.execute("""
+                DELETE FROM slots WHERE rowid NOT IN (
+                    SELECT MIN(rowid) FROM slots 
+                    GROUP BY table_id, slot_date, time
+                )
+                """);
+        } catch (SQLException e) {
+            LOGGER.log(Level.WARNING, "Failed to remove duplicate slots", e);
+        }
+
+        // Now create indexes safely
+        try {
+            stmt.execute("CREATE UNIQUE INDEX IF NOT EXISTS idx_slots_unique ON slots(table_id, slot_date, time)");
+        } catch (SQLException e) {
+            LOGGER.log(Level.WARNING, "Failed to create unique index on slots, continuing anyway", e);
+        }
+
+        try {
+            stmt.execute("CREATE INDEX IF NOT EXISTS idx_bookings_slot_status ON bookings(slot_id, status)");
+        } catch (SQLException e) {
+            LOGGER.log(Level.WARNING, "Failed to create index on bookings", e);
+        }
+
+        try {
+            stmt.execute("CREATE INDEX IF NOT EXISTS idx_bookings_cms_status ON bookings(cms_id, status)");
+        } catch (SQLException e) {
+            LOGGER.log(Level.WARNING, "Failed to create index on bookings cms_status", e);
+        }
+
+        try {
+            stmt.execute("DROP INDEX IF EXISTS idx_match_players_unique");
+            stmt.execute("CREATE UNIQUE INDEX IF NOT EXISTS idx_match_players_unique ON match_players(match_id, cms_id)");
+        } catch (SQLException e) {
+            LOGGER.log(Level.WARNING, "Failed to create unique index on match_players", e);
+        }
+
+        try {
+            stmt.execute("CREATE UNIQUE INDEX IF NOT EXISTS idx_penalty_logs_booking ON penalty_logs(booking_id) WHERE booking_id IS NOT NULL");
+        } catch (SQLException e) {
+            LOGGER.log(Level.WARNING, "Failed to create unique index on penalty_logs", e);
+        }
+
+        try {
+            stmt.execute("CREATE INDEX IF NOT EXISTS idx_live_availability_active ON live_availability(is_available, expires_at)");
+        } catch (SQLException e) {
+            LOGGER.log(Level.WARNING, "Failed to create index on live_availability", e);
+        }
     }
 
     private static boolean columnExists(Connection conn, String tableName, String columnName) {
@@ -373,6 +461,25 @@ public class DatabaseManager {
             stmt.addBatch();
 
             stmt.executeBatch();
+        }
+    }
+
+    private static void ensureDefaultAdmin(Connection conn) throws SQLException {
+        String sql = """
+            INSERT OR IGNORE INTO players (cms_id, name, email, password, weekly_credits, penalty_count, user_role, elo_rating)
+            VALUES (?, ?, ?, ?, ?, ?, ?, ?)
+            """;
+
+        try (PreparedStatement stmt = conn.prepareStatement(sql)) {
+            stmt.setString(1, "admin");
+            stmt.setString(2, "Administrator");
+            stmt.setString(3, "admin@tableup.local");
+            stmt.setString(4, "admin123");
+            stmt.setInt(5, DEFAULT_WEEKLY_CREDITS);
+            stmt.setInt(6, 0);
+            stmt.setString(7, "ADMIN");
+            stmt.setInt(8, DEFAULT_ELO);
+            stmt.executeUpdate();
         }
     }
 
@@ -2014,4 +2121,6 @@ public class DatabaseManager {
         }
     }
 }
+
+
 
