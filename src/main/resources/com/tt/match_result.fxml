@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+
+<VBox alignment="CENTER" spacing="12" style="-fx-padding: 26;" styleClass="screen-card" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.tt.controllers.MatchResultController">
+   <children>
+      <Label styleClass="title-label" text="Match Result Entry">
+         <font>
+            <Font name="System Bold" size="28.0" />
+         </font>
+      </Label>
+      <Label styleClass="subtitle-label" text="Pick an eligible slot and confirm winner(s)." />
+      <Region prefHeight="6.0" />
+      <ComboBox fx:id="slotCombo" maxWidth="360.0" prefWidth="360.0" promptText="Select Slot" />
+      <ComboBox fx:id="winnerCombo" maxWidth="360.0" prefWidth="360.0" promptText="Select Winner" />
+      <ComboBox fx:id="winnerCombo2" maxWidth="360.0" prefWidth="360.0" promptText="Select Winner 2" />
+      <Label fx:id="statusLabel" text="Status" />
+      <HBox alignment="CENTER" spacing="10" styleClass="section-card">
+         <children>
+            <Button mnemonicParsing="false" onAction="#handleSubmitResult" prefWidth="135.0" text="Submit Result" />
+            <Button mnemonicParsing="false" onAction="#handleSuggestPairings" prefWidth="150.0" styleClass="button secondary" text="Suggest Pairings" />
+            <Button mnemonicParsing="false" onAction="#handleBack" prefWidth="100.0" styleClass="button secondary" text="Back" />
+         </children>
+      </HBox>
+   </children>
+</VBox>

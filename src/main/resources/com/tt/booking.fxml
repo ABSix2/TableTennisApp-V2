@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+
+<VBox alignment="CENTER" spacing="16" style="-fx-padding: 26;" styleClass="screen-card" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.tt.controllers.BookingController">
+   <children>
+      <Label fx:id="dayLabel" styleClass="title-label" text="Book a Slot - Monday">
+         <font>
+            <Font name="System Bold" size="24.0" />
+         </font>
+      </Label>
+      <Label styleClass="subtitle-label" text="Tap any upcoming slot to reserve your table." />
+      <Label fx:id="statusLabel" text="Choose a slot to book." />
+      <HBox alignment="TOP_CENTER" prefWidth="700.0" spacing="18">
+         <children>
+            <VBox fx:id="table1Container" alignment="TOP_CENTER" prefHeight="440.0" prefWidth="300.0" spacing="10" styleClass="section-card">
+               <children>
+                  <Label alignment="TOP_CENTER" styleClass="section-title" text="TABLE 1">
+                     <font>
+                        <Font name="System Bold" size="14.0" />
+                     </font></Label>
+               </children>
+            </VBox>
+            <VBox fx:id="table2Container" alignment="TOP_CENTER" prefHeight="440.0" prefWidth="300.0" spacing="10" styleClass="section-card">
+               <children>
+                  <Label styleClass="section-title" text="TABLE 2"><font>
+                     <Font name="System Bold" size="14.0" />
+                  </font></Label>
+               </children>
+            </VBox>
+         </children>
+      </HBox>
+      <Region prefHeight="4.0" />
+      <HBox alignment="CENTER" spacing="12">
+         <children>
+            <Label fx:id="creditLabel" alignment="CENTER" styleClass="data-chip" text="Credits: 3" />
+            <Button mnemonicParsing="false" onAction="#handleBack" styleClass="button secondary" text="Back to Dashboard" />
+         </children>
+      </HBox>
+   </children>
+</VBox>
