@@ -156,7 +156,10 @@ public final class UiTheme {
 	private static void installButtonHover(Button button) {
 		button.setOnMouseEntered(event -> scale(button, 1.04));
 		button.setOnMouseExited(event -> scale(button, 1.0));
-		button.setOnMousePressed(event -> scale(button, 0.98));
+		button.setOnMousePressed(event -> {
+			SoundManager.playClickSound();
+			scale(button, 0.98);
+		});
 		button.setOnMouseReleased(event -> scale(button, button.isHover() ? 1.04 : 1.0));
 	}
 

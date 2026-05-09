@@ -238,8 +238,8 @@ public class DatabaseManager {
         }
 
         String resultExpr = columnExists(conn, "matches", "winner_cms_2")
-                ? "CASE WHEN mp.cms_id = m.winner_cms OR mp.cms_id = m.winner_cms_2 THEN 'WINNER' ELSE 'LOSER' END"
-                : "CASE WHEN mp.cms_id = m.winner_cms THEN 'WINNER' ELSE 'LOSER' END";
+                ? "CASE WHEN match_players.cms_id = m.winner_cms OR match_players.cms_id = m.winner_cms_2 THEN 'WINNER' ELSE 'LOSER' END"
+                : "CASE WHEN match_players.cms_id = m.winner_cms THEN 'WINNER' ELSE 'LOSER' END";
 
         String sql = """
             UPDATE match_players
