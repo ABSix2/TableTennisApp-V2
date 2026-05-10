@@ -24,26 +24,26 @@
             <VBox prefHeight="100.0" prefWidth="210.0" spacing="6" styleClass="section-card">
                <children>
                   <Label text="Full Name" />
-                  <TextField fx:id="nameField" prefHeight="26.0" prefWidth="207.0" />
+                  <TextField fx:id="nameField" prefHeight="26.0" prefWidth="207.0" styleClass="text-field" />
                   <Label text="CMS ID" />
-                  <TextField fx:id="cmsField" />
+                  <TextField fx:id="cmsField" styleClass="text-field" />
                </children>
             </VBox>
             <VBox prefHeight="100.0" prefWidth="230.0" spacing="6" styleClass="section-card">
                <children>
                   <Label text="Email" />
-                  <TextField fx:id="emailField" />
+                  <TextField fx:id="emailField" styleClass="text-field" />
                   <Label text="Password" />
-                  <PasswordField fx:id="passwordField" />
+                  <PasswordField fx:id="passwordField" styleClass="password-field" />
                   <Label text="Referral CMS ID (optional)" />
-                  <TextField fx:id="referralField" />
+                  <TextField fx:id="referralField" styleClass="text-field" />
                </children>
             </VBox>
          </children>
       </HBox>
       <VBox alignment="TOP_CENTER" maxWidth="380.0" prefWidth="380.0" spacing="8">
          <children>
-            <Button alignment="CENTER" contentDisplay="CENTER" maxWidth="360.0" mnemonicParsing="false" onAction="#handleSignUp" prefWidth="360.0" text="SIGN UP" />
+            <Button alignment="CENTER" contentDisplay="CENTER" maxWidth="360.0" mnemonicParsing="false" onAction="#handleSignUp" prefWidth="360.0" styleClass="button" text="SIGN UP" />
             <Label fx:id="errorLabel" styleClass="message-error" text="ERROR!" textFill="#c10707" visible="false" />
          </children>
       </VBox>

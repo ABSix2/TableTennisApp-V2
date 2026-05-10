@@ -29,16 +29,16 @@
             <VBox alignment="TOP_LEFT" maxWidth="360.0" prefWidth="360.0" spacing="8" styleClass="section-card">
                <children>
                   <Label contentDisplay="RIGHT" text="CMS ID" />
-                  <TextField fx:id="cmsField" prefWidth="340.0" promptText="Enter your CMS ID" />
+                  <TextField fx:id="cmsField" prefWidth="340.0" promptText="Enter your CMS ID" styleClass="text-field" />
                   <Label text="Password" />
-                  <PasswordField fx:id="passwordField" promptText="Enter your password" />
+                  <PasswordField fx:id="passwordField" promptText="Enter your password" styleClass="password-field" />
                </children>
             </VBox>
             <VBox alignment="CENTER" maxWidth="360.0" prefWidth="360.0" spacing="8">
                <children>
                   <HBox alignment="CENTER">
                      <children>
-                        <Button fx:id="loginButton" maxWidth="340.0" mnemonicParsing="false" onAction="#handleLogin" prefWidth="340.0" text="LOGIN" />
+                        <Button fx:id="loginButton" maxWidth="340.0" mnemonicParsing="false" onAction="#handleLogin" prefWidth="340.0" styleClass="button" text="LOGIN" />
                      </children>
                   </HBox>
                   <VBox alignment="TOP_CENTER" minHeight="26.0" prefWidth="355.0">
@@ -51,7 +51,7 @@
                      </children>
                   </VBox>
                   <Label contentDisplay="CENTER" styleClass="subtitle-label" text="Do not have an account yet?" textAlignment="CENTER" />
-                  <Button fx:id="signupButton" maxWidth="340.0" mnemonicParsing="false" onAction="#handleSignUp" prefWidth="340.0" text="CREATE ACCOUNT" />
+                  <Button fx:id="signupButton" maxWidth="340.0" mnemonicParsing="false" onAction="#handleSignUp" prefWidth="340.0" styleClass="button" text="CREATE ACCOUNT" />
                </children>
             </VBox>
          </children>

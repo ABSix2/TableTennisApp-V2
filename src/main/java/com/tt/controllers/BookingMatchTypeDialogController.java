@@ -1,5 +1,6 @@
 package com.tt.controllers;
 
+import com.tt.ui.SoundPlayer;
 import javafx.fxml.FXML;
 import javafx.scene.control.Label;
 import javafx.scene.control.ToggleButton;
@@ -34,6 +35,8 @@ public class BookingMatchTypeDialogController {
 
     @FXML
     private void handleConfirm() {
+        SoundPlayer.playClickSound();
+
         if (toggleGroup.getSelectedToggle() == null) {
             helperLabel.setText("Please choose Singles or Doubles.");
             return;
@@ -45,6 +48,8 @@ public class BookingMatchTypeDialogController {
 
     @FXML
     private void handleCancel() {
+        SoundPlayer.playClickSound();
+
         selectedMatchType = null;
         closeWindow();
     }
@@ -59,4 +64,3 @@ public class BookingMatchTypeDialogController {
         stage.close();
     }
 }
-

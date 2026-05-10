@@ -5,6 +5,7 @@ import com.tt.database.DatabaseManager;
 import com.tt.models.Player;
 import com.tt.models.Slot;
 import com.tt.ui.UiTheme;
+import com.tt.ui.SoundPlayer;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
@@ -76,6 +77,8 @@ public class BookingController {
 
     @FXML
     private void handleBack() {
+        SoundPlayer.playClickSound();
+
         try {
              FXMLLoader loader = new FXMLLoader(
                     getClass().getResource("/com/tt/dashboard.fxml")
@@ -90,6 +93,8 @@ public class BookingController {
 
     }
     private void handleSlotClick(Slot slot){
+        SoundPlayer.playClickSound();
+
         Player player = Session.getPlayer();
         if (isPastSlot(slot)) {
             showThemedAlert(
@@ -301,4 +306,3 @@ public class BookingController {
 
 
 }
-

@@ -3,6 +3,7 @@ package com.tt.controllers;
 import com.tt.Session;
 import com.tt.database.DatabaseManager;
 import com.tt.ui.UiTheme;
+import com.tt.ui.SoundPlayer;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.control.Label;
@@ -72,6 +73,8 @@ public class HistoryController {
 
     @FXML
     private void handleBack() {
+        SoundPlayer.playClickSound();
+
         try {
             FXMLLoader loader = new FXMLLoader(getClass().getResource("/com/tt/dashboard.fxml"));
             Stage stage = (Stage) historyTable.getScene().getWindow();
@@ -82,4 +85,3 @@ public class HistoryController {
         }
     }
 }
-

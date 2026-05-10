@@ -41,7 +41,7 @@
          </children>
       </HBox>
       <Button maxWidth="360.0" mnemonicParsing="false" onAction="#handleHistory" prefWidth="360.0" styleClass="button secondary" text="MY HISTORY" />
-      <Button fx:id="adminPenaltyButton" managed="false" maxWidth="360.0" mnemonicParsing="false" onAction="#handleAdminPenaltySweep" prefWidth="360.0" text="ADMIN: RUN PENALTY SWEEP" visible="false" />
+      <Button fx:id="adminPenaltyButton" managed="false" maxWidth="360.0" mnemonicParsing="false" onAction="#handleAdminPenaltySweep" prefWidth="360.0" styleClass="button danger" text="ADMIN: RUN PENALTY SWEEP" visible="false" />
       <Button mnemonicParsing="false" onAction="#handleLogout" prefWidth="160.0" styleClass="button danger" text="LOGOUT" />
    </children>
 </VBox>

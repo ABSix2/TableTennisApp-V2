@@ -5,6 +5,7 @@ import com.tt.database.DatabaseManager;
 import com.tt.models.Player;
 import com.tt.models.Slot;
 import com.tt.ui.UiTheme;
+import com.tt.ui.SoundPlayer;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.control.ComboBox;
@@ -113,6 +114,8 @@ public class MatchResultController {
 
     @FXML
     private void handleSubmitResult() {
+        SoundPlayer.playClickSound();
+
         String selectedSlotLabel = slotCombo.getValue();
         if (selectedSlotLabel == null) {
             statusLabel.setText("Please select a slot.");
@@ -172,6 +175,8 @@ public class MatchResultController {
 
     @FXML
     private void handleSuggestPairings() {
+        SoundPlayer.playClickSound();
+
         String selectedSlotLabel = slotCombo.getValue();
         if (selectedSlotLabel == null) {
             statusLabel.setText("Select a slot first to suggest pairings.");
@@ -192,6 +197,8 @@ public class MatchResultController {
 
     @FXML private void handleBack()
     {
+        SoundPlayer.playClickSound();
+
         try {
             FXMLLoader loader = new FXMLLoader(
                     getClass().getResource("/com/tt/dashboard.fxml")
@@ -214,6 +221,3 @@ public class MatchResultController {
 
 
 }
-
-
-

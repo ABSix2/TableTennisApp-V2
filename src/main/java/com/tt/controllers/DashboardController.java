@@ -4,6 +4,7 @@ import com.tt.Session;
 import com.tt.database.DatabaseManager;
 import com.tt.models.Player;
 import com.tt.ui.UiTheme;
+import com.tt.ui.SoundPlayer;
 import javafx.fxml.FXML;
 import javafx.scene.control.Label;
 import javafx.fxml.FXMLLoader;
@@ -41,6 +42,8 @@ public class DashboardController {
 
     @FXML private void handleBooking()
     {
+        SoundPlayer.playClickSound();
+
         Stage stage = (Stage) welcomeLabel.getScene().getWindow();
         try {
             FXMLLoader loader = new FXMLLoader(
@@ -56,6 +59,8 @@ public class DashboardController {
 
     @FXML private void handleLeaderboard()
     {
+        SoundPlayer.playClickSound();
+
         Stage stage = (Stage) welcomeLabel.getScene().getWindow();
         try {
             FXMLLoader loader = new FXMLLoader(
@@ -70,6 +75,8 @@ public class DashboardController {
 
     @FXML private void handleMatches()
     {
+        SoundPlayer.playClickSound();
+
         Stage stage = (Stage) welcomeLabel.getScene().getWindow();
         try {
             FXMLLoader loader = new FXMLLoader(
@@ -84,6 +91,8 @@ public class DashboardController {
 
     @FXML private void handleLiveBoard()
     {
+        SoundPlayer.playClickSound();
+
         Stage stage = (Stage) welcomeLabel.getScene().getWindow();
         try {
             FXMLLoader loader = new FXMLLoader(
@@ -99,6 +108,8 @@ public class DashboardController {
 
     @FXML
     private void handleLogout() {
+        SoundPlayer.playClickSound();
+
         Stage stage = (Stage) welcomeLabel.getScene().getWindow();
 
         Session.logout();
@@ -116,6 +127,8 @@ public class DashboardController {
 
     @FXML
     private void handleAdminPenaltySweep() {
+        SoundPlayer.playClickSound();
+
         Player player = Session.getPlayer();
         if (player == null || !DatabaseManager.runPenaltySweepAsAdmin(player.getCmsId())) {
             penaltyLabel.setText("Penalties: access denied");
@@ -131,6 +144,8 @@ public class DashboardController {
 
     @FXML
     private void handleHistory() {
+        SoundPlayer.playClickSound();
+
         Stage stage = (Stage) welcomeLabel.getScene().getWindow();
         try {
             FXMLLoader loader = new FXMLLoader(

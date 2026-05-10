@@ -3,6 +3,7 @@ package com.tt.controllers;
 import java.util.List;
 import com.tt.database.DatabaseManager;
 import com.tt.ui.UiTheme;
+import com.tt.ui.SoundPlayer;
 import javafx.geometry.Pos;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
@@ -86,6 +87,8 @@ public class LeaderboardController {
         // Keep the table at its natural width so the full column group can stay centered.
         leaderboardTable.setColumnResizePolicy(TableView.UNCONSTRAINED_RESIZE_POLICY);
 
+        // issue in centering
+        // trying to fix centering format
         setFixedWidth(rankColumn, 60);
         setFixedWidth(nameColumn, 150);
         setFixedWidth(cmsIdColumn, 120);
@@ -159,11 +162,15 @@ public class LeaderboardController {
 
     @FXML private void handleRefresh()
     {
+        SoundPlayer.playClickSound();
+
         loadLeaderboard();
     }
 
     @FXML private void handleBack()
     {
+        SoundPlayer.playClickSound();
+
         try {
             FXMLLoader loader = new FXMLLoader(
                     getClass().getResource("/com/tt/dashboard.fxml")
@@ -194,4 +201,3 @@ public class LeaderboardController {
 
 
 }
-

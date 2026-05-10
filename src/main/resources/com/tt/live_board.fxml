@@ -25,11 +25,11 @@
             </children>
         </HBox>
 
-        <Button fx:id="toggleAvailabilityButton" mnemonicParsing="false" onAction="#handleToggleAvailability" prefWidth="250.0" text="AVAILABLE TO PLAY NOW" />
+        <Button fx:id="toggleAvailabilityButton" mnemonicParsing="false" onAction="#handleToggleAvailability" prefWidth="250.0" styleClass="button" text="AVAILABLE TO PLAY NOW" />
 
         <Region prefHeight="4.0" />
 
-        <TableView fx:id="availabilityTable" id="availabilityTable" prefHeight="360.0" prefWidth="680.0">
+        <TableView fx:id="availabilityTable" id="availabilityTable" prefHeight="360.0" prefWidth="680.0" styleClass="table-view">
             <columns>
                 <TableColumn fx:id="nameColumn" prefWidth="220.0" text="NAME" />
                 <TableColumn fx:id="cmsColumn" prefWidth="140.0" text="CMS ID" />
@@ -43,7 +43,7 @@
         <HBox alignment="CENTER" spacing="12" styleClass="section-card">
             <children>
                 <Button mnemonicParsing="false" onAction="#handleRefresh" prefWidth="120.0" styleClass="button secondary" text="REFRESH" />
-                <Button mnemonicParsing="false" onAction="#handleMatchSelected" prefWidth="240.0" text="QUICK MATCH (SINGLES)" />
+                <Button mnemonicParsing="false" onAction="#handleMatchSelected" prefWidth="240.0" styleClass="button" text="QUICK MATCH (SINGLES)" />
                 <Button mnemonicParsing="false" onAction="#handleBack" prefWidth="130.0" styleClass="button secondary" text="BACK" />
             </children>
         </HBox>

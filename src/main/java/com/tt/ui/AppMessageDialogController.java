@@ -5,6 +5,7 @@ import javafx.scene.control.Alert;
 import javafx.scene.control.Label;
 import javafx.scene.layout.VBox;
 import javafx.stage.Stage;
+import com.tt.ui.SoundPlayer;
 
 public class AppMessageDialogController {
 
@@ -36,11 +37,15 @@ public class AppMessageDialogController {
 
     @FXML
     private void handleOk() {
+        SoundPlayer.playClickSound();
+
         close();
     }
 
     @FXML
     private void handleClose() {
+        SoundPlayer.playClickSound();
+
         close();
     }
 
@@ -53,4 +58,3 @@ public class AppMessageDialogController {
         current.close();
     }
 }
-

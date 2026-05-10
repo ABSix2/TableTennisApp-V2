@@ -4,6 +4,7 @@ import com.tt.database.DatabaseManager;
 import com.tt.ui.UiTheme;
 import javafx.application.Application;
 import javafx.fxml.FXMLLoader;
+import javafx.scene.image.Image;
 import javafx.stage.Stage;
 import javafx.scene.Scene;
 
@@ -27,7 +28,8 @@ public class MainApp extends Application    //Application is the base class for 
 
         Scene scene = new Scene(loader.load(), 500, 600);      // hold the components of the fxml file that are loaded
         UiTheme.apply(scene);
-        stage.setTitle("🏓 TableUp");
+        stage.getIcons().add(new Image(getClass().getResourceAsStream("/TableUp icon 2.png")));
+        stage.setTitle("TableUp");
         stage.setScene(scene);      // stage is the window
         stage.show();
     }

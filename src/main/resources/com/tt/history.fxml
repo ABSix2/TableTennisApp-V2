@@ -17,7 +17,7 @@
         </Label>
         <Label styleClass="subtitle-label" text="Timeline of your matches and penalties." />
         <Region prefHeight="4.0" />
-        <TableView fx:id="historyTable" id="historyTable" prefHeight="420.0" prefWidth="680.0">
+        <TableView fx:id="historyTable" id="historyTable" prefHeight="420.0" prefWidth="680.0" styleClass="table-view">
             <columns>
                 <TableColumn fx:id="dateColumn" prefWidth="170.0" text="DATE/TIME" />
                 <TableColumn fx:id="categoryColumn" prefWidth="120.0" text="TYPE" />

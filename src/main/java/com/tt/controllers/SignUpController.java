@@ -2,6 +2,7 @@ package com.tt.controllers;
 
 import com.tt.database.DatabaseManager;
 import com.tt.ui.UiTheme;
+import com.tt.ui.SoundPlayer;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.control.Label;
@@ -21,6 +22,8 @@ public class SignUpController
     @FXML
     private void handleSignUp()
     {
+        SoundPlayer.playClickSound();
+
         String name = nameField.getText().trim();
         String cms      = cmsField.getText().trim();
         String email    = emailField.getText().trim();
@@ -64,6 +67,8 @@ public class SignUpController
     @FXML
     private void handleBackToLogin()
     {
+        SoundPlayer.playClickSound();
+
         try {
             FXMLLoader loader = new FXMLLoader(
                     getClass().getResource("/com/tt/login.fxml")

@@ -4,6 +4,7 @@ import com.tt.Session;
 import com.tt.database.DatabaseManager;
 import com.tt.models.Player;
 import com.tt.ui.UiTheme;
+import com.tt.ui.SoundPlayer;
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.control.Button;
@@ -76,6 +77,8 @@ public class LiveBoardController {
 
     @FXML
     private void handleToggleAvailability() {
+        SoundPlayer.playClickSound();
+
         Player player = Session.getPlayer();
         if (player == null) {
             infoLabel.setText("No logged-in player found.");
@@ -96,6 +99,8 @@ public class LiveBoardController {
 
     @FXML
     private void handleRefresh() {
+        SoundPlayer.playClickSound();
+
         refreshCurrentPlayer();
         refreshAvailabilityList();
         infoLabel.setText("Availability list refreshed.");
@@ -103,6 +108,8 @@ public class LiveBoardController {
 
     @FXML
     private void handleMatchSelected() {
+        SoundPlayer.playClickSound();
+
         Player player = Session.getPlayer();
         if (player == null) {
             infoLabel.setText("No logged-in player found.");
@@ -142,6 +149,8 @@ public class LiveBoardController {
 
     @FXML
     private void handleBack() {
+        SoundPlayer.playClickSound();
+
         try {
             FXMLLoader loader = new FXMLLoader(
                 getClass().getResource("/com/tt/dashboard.fxml")
@@ -185,4 +194,3 @@ public class LiveBoardController {
         }
     }
 }
-

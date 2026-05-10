@@ -4,6 +4,7 @@ import com.tt.Session;
 import com.tt.database.DatabaseManager;
 import com.tt.models.Player;
 import com.tt.ui.UiTheme;
+import com.tt.ui.SoundPlayer;
 import javafx.fxml.FXML;
 import javafx.scene.control.Label;
 import javafx.scene.control.PasswordField;
@@ -20,6 +21,8 @@ public class LoginController
     @FXML
     private void handleLogin()
     {
+        SoundPlayer.playClickSound();
+
         String cms = cmsField.getText().trim();
         String password = passwordField.getText().trim();
 
@@ -60,6 +63,8 @@ public class LoginController
 
     @FXML
     private void handleSignUp() {
+        SoundPlayer.playClickSound();
+
         try {
             FXMLLoader loader = new FXMLLoader(
                     getClass().getResource("/com/tt/signup.fxml")

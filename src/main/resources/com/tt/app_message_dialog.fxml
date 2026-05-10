@@ -7,7 +7,7 @@
 <?import javafx.scene.layout.Region?>
 <?import javafx.scene.layout.VBox?>
 
-<VBox fx:id="rootContainer" alignment="TOP_LEFT" prefHeight="250.0" prefWidth="420.0" spacing="14" styleClass="app-modal,app-modal-info" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.tt.ui.AppMessageDialogController">
+<VBox fx:id="rootContainer" alignment="TOP_LEFT" prefHeight="250.0" prefWidth="420.0" spacing="14" styleClass="app-modal app-modal-info" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.tt.ui.AppMessageDialogController">
     <padding>
         <Insets bottom="18.0" left="18.0" right="18.0" top="16.0" />
     </padding>

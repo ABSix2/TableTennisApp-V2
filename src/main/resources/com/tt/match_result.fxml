@@ -17,13 +17,13 @@
       </Label>
       <Label styleClass="subtitle-label" text="Pick an eligible slot and confirm winner(s)." />
       <Region prefHeight="6.0" />
-      <ComboBox fx:id="slotCombo" maxWidth="360.0" prefWidth="360.0" promptText="Select Slot" />
-      <ComboBox fx:id="winnerCombo" maxWidth="360.0" prefWidth="360.0" promptText="Select Winner" />
-      <ComboBox fx:id="winnerCombo2" maxWidth="360.0" prefWidth="360.0" promptText="Select Winner 2" />
+      <ComboBox fx:id="slotCombo" maxWidth="360.0" prefWidth="360.0" promptText="Select Slot" styleClass="combo-box-base" />
+      <ComboBox fx:id="winnerCombo" maxWidth="360.0" prefWidth="360.0" promptText="Select Winner" styleClass="combo-box-base" />
+      <ComboBox fx:id="winnerCombo2" maxWidth="360.0" prefWidth="360.0" promptText="Select Winner 2" styleClass="combo-box-base" />
       <Label fx:id="statusLabel" text="Status" />
       <HBox alignment="CENTER" spacing="10" styleClass="section-card">
          <children>
-             <Button mnemonicParsing="false" onAction="#handleSubmitResult" prefWidth="160.0" text="SUBMIT RESULT" />
+             <Button mnemonicParsing="false" onAction="#handleSubmitResult" prefWidth="160.0" styleClass="button" text="SUBMIT RESULT" />
              <Button mnemonicParsing="false" onAction="#handleSuggestPairings" prefWidth="200.0" styleClass="button secondary" text="SUGGEST PAIRINGS" />
              <Button mnemonicParsing="false" onAction="#handleBack" prefWidth="100.0" styleClass="button secondary" text="BACK" />
          </children>
