@@ -9,6 +9,7 @@ This project is configured for two delivery modes:
 2. **Self-contained Windows app image** via `jpackage`
    - Output: `target/dist/TableTennisApp/`
    - Includes its own runtime, so the target Windows machine does **not** need Java installed separately.
+   - Download the zip file from the link https://drive.google.com/drive/folders/1JDabPD-ylH80S09x89RtYheghj4NQ-Ka?usp=sharing
 
 ## Build
 
