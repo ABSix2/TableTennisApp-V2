@@ -10,9 +10,10 @@ This is a complete, standalone Table Tennis Booking and Management application b
 ## How to Run the Application
 
 ### Option 1: Direct Execution (Recommended)
-1. Extract the `TableTennisApp-Release.zip` file to any location on your computer
-2. Navigate to the extracted folder
-3. Double-click `TableTennisApp.exe` to launch the application
+1. Download the `TableTennisApp-Release.zip` from the link https://drive.google.com/drive/folders/1JDabPD-ylH80S09x89RtYheghj4NQ-Ka?usp=sharing
+2. Extract the `TableTennisApp-Release.zip` file to any location on your computer
+3. Navigate to the extracted folder
+4. Double-click `TableTennisApp.exe` to launch the application
 
 That's it! The application will start automatically.
 
